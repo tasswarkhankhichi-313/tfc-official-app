@@ -88,3 +88,27 @@ This document records the requested product scope for the Tandlianwala Football 
 
 ## Product status
 These are product requirements, not claims that these modules are already implemented. Each module must be built, connected to its backend, tested and verified before being described as complete.
+
+
+## 11. International football hub and connected feeds
+- Add a dedicated International Football area, separate from Local TFC Football, with clear navigation and category folders:
+  - International News
+  - International Clubs and National Teams
+  - AFC competitions
+  - UEFA competitions
+  - FIFA competitions and national-team tournaments
+  - Other recognized leagues and competitions, including domestic leagues from different countries
+  - International fixtures, live match status, results, tables and tournament stages
+  - International photos, posters and approved video highlights
+- International club/team news pages can show club profile basics, recent headlines, upcoming fixtures, results and competition participation, where a reliable data source provides the information.
+- Provide filters by competition, country, club/team, men's/women's football and date where supported.
+- Keep Local TFC / Pakistan football content prominent and clearly separate from international feeds, while allowing a combined "All Football" latest feed.
+- Connect to reputable football data providers and/or official competition feeds for schedules, scores, standings and team information. Use licensed APIs or permitted RSS/official feeds; document provider, coverage, update frequency, attribution, usage limits and costs before choosing a provider.
+- Show data freshness and a last-updated timestamp. Handle missing, delayed or unavailable feeds gracefully; never fabricate a fixture, score, ranking or news item.
+- News content should use approved feeds, licensed syndication or original editorial summaries with source attribution and links. Do not scrape or republish copyrighted full articles, photos or broadcast footage without permission.
+- International fixtures should support upcoming, live and completed states, local-time display, competition labels and links to match details.
+- Add an official "Watch" / "Where to Watch" link only when a legitimate broadcaster or competition platform provides a verified viewing link for the user's region. Do not embed or link to unauthorized streams, and do not promise every match will be available to watch inside the TFC app.
+- Video highlights and clips may be embedded or linked only where the rights holder permits it; otherwise show an official source link.
+- International content should be configurable in the admin panel, with the ability to enable/disable competitions, categories and providers. TFC administrators should not be able to edit official third-party scores as if they were TFC match results.
+- International data integration is a separate module and may require a paid API subscription, usage limits, regional rights and provider approval. Final provider selection and any recurring cost require committee approval.
+
