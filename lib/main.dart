@@ -242,6 +242,52 @@ class _TfcShellState extends State<TfcShell> {
     ])),
   ]);
   Widget _service(IconData icon, String title, VoidCallback tap) => Padding(padding: const EdgeInsets.fromLTRB(18, 5, 18, 7), child: Material(color: const Color(0xFF10271D), borderRadius: BorderRadius.circular(17), child: ListTile(onTap: tap, leading: Icon(icon, color: paleGold), title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)), trailing: const Icon(Icons.chevron_right_rounded, color: gold))));
-  Widget _crest(double size) => Container(width: size, height: size, padding: EdgeInsets.all(size * .055), decoration: BoxDecoration(shape: BoxShape.circle, gradient: const LinearGradient(colors: [Color(0xFFFFE9A8), gold, Color(0xFF98721D)]), boxShadow: [BoxShadow(color: gold.withValues(alpha: .22), blurRadius: size * .25)]), child: ClipOval(child: Container(color: forest, padding: EdgeInsets.all(size * .035), child: Image.asset('assets/icons/TFC_Official_Logo.png', fit: BoxFit.contain, errorBuilder: (_, __, ___) => Icon(Icons.shield_rounded, color: paleGold, size: size * .6)))));
-  void _notice(String title) => showDialog(context: context, builder: (context) => AlertDialog(backgroundColor: forest, title: Text(title), content: Text(tr('This section is part of the planned TFC platform and will be connected to official data in the next development phase.','یہ سیکشن ٹی ایف سی پلیٹ فارم کا حصہ ہے اور اگلے مرحلے میں آفیشل ڈیٹا سے منسلک ہوگا۔')), actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close','بند کریں')))]);
+  Widget _crest(double size) => Container(
+    width: size,
+    height: size,
+    padding: EdgeInsets.all(size * .045),
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: const LinearGradient(
+        colors: [Color(0xFFFFE9A8), gold, Color(0xFF98721D)],
+      ),
+      boxShadow: [
+        BoxShadow(color: gold.withValues(alpha: .22), blurRadius: size * .25),
+      ],
+    ),
+    child: Container(
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        color: forest,
+      ),
+      padding: EdgeInsets.all(size * .025),
+      child: Image.asset(
+        'assets/icons/TFC_Official_Logo.png',
+        fit: BoxFit.contain,
+        errorBuilder: (_, __, ___) =>
+            Icon(Icons.shield_rounded, color: paleGold, size: size * .6),
+      ),
+    ),
+  );
+  void _notice(String title) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: forest,
+        title: Text(title),
+        content: Text(
+          tr(
+            'This section is part of the planned TFC platform and will be connected to official data in the next development phase.',
+            'یہ سیکشن ٹی ایف سی پلیٹ فارم کا حصہ ہے اور اگلے مرحلے میں آفیشل ڈیٹا سے منسلک ہوگا۔',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(tr('Close', 'بند کریں')),
+          ),
+        ],
+      ),
+    );
+  }
 }
