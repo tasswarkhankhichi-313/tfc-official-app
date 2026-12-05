@@ -112,3 +112,16 @@ These are product requirements, not claims that these modules are already implem
 - International content should be configurable in the admin panel, with the ability to enable/disable competitions, categories and providers. TFC administrators should not be able to edit official third-party scores as if they were TFC match results.
 - International data integration is a separate module and may require a paid API subscription, usage limits, regional rights and provider approval. Final provider selection and any recurring cost require committee approval.
 
+
+## 12. Visual identity, splash screen and polished interface
+- The TFC shield/crest supplied by the committee is the primary visual reference. Preserve the official logo artwork and proportions; do not redraw, distort or recolor the official crest.
+- App-wide visual language should match the crest: deep/dark green, gold and white, with restrained supporting neutrals. Use consistent typography, spacing, iconography, borders and surfaces.
+- Design polished, responsive cards for news, international news, advertisements, fixtures, live scores, results, standings, clubs, players, tournaments and gallery items. Each card should have clear hierarchy, readable titles, useful imagery, consistent corner radii and accessible contrast.
+- Home screen and all main screens should feel like one coherent professional football-committee app, not unrelated templates. Use the TFC crest/shield geometry and subtle football/pitch motifs as supporting design cues without overcrowding screens.
+- Create a branded launch experience: TFC official crest prominent in the center; a tasteful reveal/scale or glow animation; subtle rotating football/orbit/ring motion if performance allows; and a lower credit line reading "Powered by Zarar Digital Art" with the approved Zarar Digital Art name/logo.
+- Keep the launch sequence short, smooth and skippable by normal app startup behavior. Use a static native launch screen for instant startup, followed by a brief Flutter animated brand screen where supported; respect Android splash-screen behavior and accessibility/reduced-motion preferences.
+- The Powered by credit must be visually secondary to the TFC identity and must not imply that Zarar Digital Art owns or governs TFC.
+- Use the approved TFC and Zarar Digital Art logo image assets supplied by the user. Do not invent or approximate either official logo. If the Zarar Digital Art logo asset is not yet available in the repository, use the approved text credit temporarily and add the logo after it is supplied.
+- Provide polished loading, empty, error, offline and permission states with the same brand system. Cards and media must remain legible on small Android screens and support both English LTR and Urdu RTL layouts.
+- Final splash, card and screen designs require visual review on real Android screen sizes before release.
+
