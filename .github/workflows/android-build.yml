@@ -25,6 +25,10 @@ jobs:
           channel: stable
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.tfc --project-name tfc_official .
+      - name: Generate branded app icon and splash screen
+        run: |
+          dart run flutter_launcher_icons
+          dart run flutter_native_splash:create
       - name: Flutter doctor
         run: flutter doctor -v
       - name: Get dependencies
