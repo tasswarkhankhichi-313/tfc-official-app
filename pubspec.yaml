@@ -1,7 +1,7 @@
 name: tfc_official
 description: Official Android app for Tandlianwala Football Committee
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -16,9 +16,29 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.6
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
     - assets/icons/
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icons/TFC_Official_Logo.png
+  adaptive_icon_background: "#08291D"
+  adaptive_icon_foreground: assets/icons/TFC_Official_Logo.png
+  min_sdk_android: 21
+
+flutter_native_splash:
+  color: "#06130F"
+  image: assets/icons/TFC_Official_Logo.png
+  android: true
+  ios: false
+  android_12:
+    color: "#06130F"
+    image: assets/icons/TFC_Official_Logo.png
+    icon_background_color: "#08291D"
