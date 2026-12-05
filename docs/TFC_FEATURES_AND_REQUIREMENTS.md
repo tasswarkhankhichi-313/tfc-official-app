@@ -59,19 +59,31 @@ This document records the requested product scope for the Tandlianwala Football 
 - Tournament Organizer: manage assigned competition, fixtures and results.
 - Sensitive actions require authentication and server-side authorization, not just hidden UI buttons.
 
-## 8. Security, data and operations
+## 8. Fees, paid services and free public access
+- Downloading the app and creating a basic user account should remain free.
+- Public access to ordinary news, notices, fixtures, results, rankings, club profiles and public gallery content should remain free. Do not charge users merely to view normal public information.
+- Club registration fee is configurable by the TFC committee. Initial suggested annual options: Basic registration PKR 500 and Premium registration PKR 1,000. These are proposals only; the committee must approve the final amount, what each tier includes, and renewal rules before launch.
+- Basic registration may include a club application, standard profile and normal listing. Premium may optionally include extra profile presentation, additional approved photos or a featured placement for a defined period. Approval standards must remain the same for both tiers; payment must not guarantee approval or official external affiliation.
+- Keep ordinary in-app downloads of public photos, notices and match information free where permitted. Do not introduce a general download fee that discourages use. Charge only for clearly defined optional services, such as a printed ID card, replacement card, physical certificate/printing or a separately agreed premium promotional service. Any fee for a digital official document must be separately approved and disclosed before the user applies.
+- Tournament entry fees, player registration fees, transfer processing fees or other charges must not be assumed; add them only after a separate TFC committee decision and publish the amount and rules transparently.
+- Show the fee, purpose, validity period, refund/cancellation rule and payment instructions before payment. Provide a receipt/reference number and a payment status (Pending, Verified/Paid, Rejected, Refunded).
+- Initial release may support payment proof upload and manual verification by authorized finance/admin staff. Integrate a payment gateway only after the committee selects a provider and completes merchant onboarding.
+- Financial authority remains with the TFC committee. Keep an auditable record of fee changes, payments, refunds and the staff member who verified each transaction. Do not store card numbers, PINs or passwords.
+- The app must not block free public content because a user has not paid a club or optional-service fee.
+
+## 9. Security, data and operations
 - Cloud database and media storage with access rules.
 - Server-side role permissions, secure authentication, audit history and backups.
 - Consent and privacy notice; protect minors' personal information and restrict public exposure of sensitive data.
 - Data export, account deactivation and correction process.
 - Test environment before production release.
 
-## 9. Delivery phases
+## 10. Delivery phases
 1. Public app foundation, language switch, branding, navigation and content structure.
 2. Admin authentication, cloud database, roles, club/player/official data entry and approval.
 3. News, President's Office notices, push notifications, gallery and media management.
 4. Tournament, fixtures, match centre, standings and player statistics.
-5. Local advertising/sponsorship management, reporting and billing records.
+5. Local advertising/sponsorship management, fee configuration, payment verification, reporting and billing records.
 6. Security testing, data migration, Android APK/AAB release and Play Store readiness.
 
 ## Product status
