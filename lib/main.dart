@@ -44,10 +44,181 @@ class _TfcAppState extends State<TfcApp> {
       ),
       home: Directionality(
         textDirection: urdu ? TextDirection.rtl : TextDirection.ltr,
-        child: TfcShell(urdu: urdu, onLanguage: toggleLanguage),
+        child: TfcSplashGate(urdu: urdu, onLanguage: toggleLanguage),
       ),
     );
   }
+}
+
+class TfcSplashGate extends StatefulWidget {
+  const TfcSplashGate({super.key, required this.urdu, required this.onLanguage});
+  final bool urdu;
+  final VoidCallback onLanguage;
+
+  @override
+  State<TfcSplashGate> createState() => _TfcSplashGateState();
+}
+
+class _TfcSplashGateState extends State<TfcSplashGate>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1500),
+  );
+  late final Animation<double> _scale = CurvedAnimation(
+    parent: _controller,
+    curve: Curves.easeOutBack,
+  );
+  late final Animation<double> _fade = CurvedAnimation(
+    parent: _controller,
+    curve: Curves.easeIn,
+  );
+  bool _showHome = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.forward();
+    Future<void>.delayed(const Duration(milliseconds: 2600), () {
+      if (mounted) setState(() => _showHome = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_showHome) {
+      return TfcShell(urdu: widget.urdu, onLanguage: widget.onLanguage);
+    }
+    return Scaffold(
+      backgroundColor: ink,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: Alignment.center,
+                  radius: 1.0,
+                  colors: [Color(0xFF174D35), ink],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            top: -90,
+            right: -80,
+            child: _splashRing(270),
+          ),
+          Positioned(
+            bottom: -120,
+            left: -95,
+            child: _splashRing(310),
+          ),
+          Center(
+            child: FadeTransition(
+              opacity: _fade,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ScaleTransition(
+                    scale: _scale,
+                    child: Container(
+                      width: 190,
+                      height: 190,
+                      padding: const EdgeInsets.all(13),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFFFE9A8), gold, Color(0xFF98721D)],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: gold.withValues(alpha: .28),
+                            blurRadius: 38,
+                            spreadRadius: 3,
+                          ),
+                        ],
+                      ),
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: forest,
+                        ),
+                        padding: const EdgeInsets.all(8),
+                        child: Image.asset(
+                          'assets/icons/TFC_Official_Logo.png',
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  const Text(
+                    'TFC',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 34,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 9,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'TANDLIANWALA FOOTBALL COMMITTEE',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: paleGold,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 26),
+                  Container(
+                    width: 74,
+                    height: 2,
+                    decoration: BoxDecoration(
+                      color: gold,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const Positioned(
+            bottom: 42,
+            left: 0,
+            right: 0,
+            child: Text(
+              'Powered by Zarar Digital Art',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: muted,
+                fontSize: 11,
+                letterSpacing: .5,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _splashRing(double size) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: gold.withValues(alpha: .08), width: 18),
+        ),
+      );
 }
 
 class TfcShell extends StatefulWidget {
@@ -126,7 +297,7 @@ class _TfcShellState extends State<TfcShell> {
       const SizedBox(width: 12),
       const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('TFC', style: TextStyle(fontSize: 21, letterSpacing: 3.5, fontWeight: FontWeight.w900, color: Colors.white)),
-        Text('OFFICIAL • TAN DLIANWALA', style: TextStyle(fontSize: 9, letterSpacing: 1.15, color: paleGold, fontWeight: FontWeight.w700)),
+        Text('OFFICIAL • TANDLIANWALA', style: TextStyle(fontSize: 9, letterSpacing: 1.15, color: paleGold, fontWeight: FontWeight.w700)),
       ])),
       IconButton(onPressed: widget.onLanguage, style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: .07), side: const BorderSide(color: Color(0x66D7B45A))), icon: const Icon(Icons.translate_rounded, color: paleGold)),
       IconButton(onPressed: () => _notice(tr('Notifications','اطلاعات')), style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: .07)), icon: const Icon(Icons.notifications_none_rounded, color: Colors.white)),
