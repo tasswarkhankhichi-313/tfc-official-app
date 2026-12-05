@@ -409,7 +409,7 @@ class _TfcHomeState extends State<TfcHome> {
           color: tfcDeepGreen,
           padding: EdgeInsets.all(size * 0.035),
           child: Image.asset(
-            'assets/images/tfc_official_logo.png',
+            'assets/icons/TFC_Official_Logo.png',
             fit: BoxFit.contain,
             errorBuilder: (context, error, stackTrace) => Icon(
               Icons.shield_rounded,
