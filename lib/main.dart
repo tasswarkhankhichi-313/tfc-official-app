@@ -510,7 +510,7 @@ THE PRIDE.''','''کھیل۔
   );
   void _openOfficialsAwards(int tab) {
     Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => TfcOfficialsAwardsScreen(urdu: widget.urdu),
+      builder: (_) => TfcOfficialsAwardsScreen(urdu: widget.urdu, initialTab: tab),
     )).then((_) {});
   }
 
