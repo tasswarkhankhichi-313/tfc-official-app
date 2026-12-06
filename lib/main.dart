@@ -301,7 +301,8 @@ class _TfcShellState extends State<TfcShell> {
         _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => setState(() => selected = 2)),
         _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), () => setState(() => selected = 2)),
         _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3)),
-        _actionCard(Icons.badge_rounded, tr('Registration','رجسٹریشن'), tr('Players & clubs','کھلاڑی اور کلب'), () => _openPlayerRegistration()),
+        _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت'), () => _openPlayerRegistration()),
+        _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register your football club','اپنا فٹبال کلب رجسٹر کریں'), () => _openClubRegistration()),
       ])),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('OFFICIAL DESK','آفیشل ڈیسک'), tr('News, notices & announcements','خبریں، نوٹس اور اعلانات')))),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: _newsCard())),
@@ -471,6 +472,12 @@ class _TfcShellState extends State<TfcShell> {
     ));
   }
 
+  Future<void> _openClubRegistration() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => ClubRegistrationScreen(urdu: widget.urdu),
+    ));
+  }
+
   void _notice(String title) {
     showDialog<void>(
       context: context,
@@ -631,6 +638,153 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
   }
 
   Widget _field(TextEditingController controller, String label, {bool required = false, String? hint, TextInputType keyboard = TextInputType.text}) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: keyboard,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        filled: true,
+        fillColor: const Color(0xFF10271D),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      validator: required ? (value) => value == null || value.trim().isEmpty ? tr('This field is required', 'یہ خانہ پُر کرنا ضروری ہے') : null : null,
+    );
+  }
+}
+
+
+
+/// Club owner/manager registration draft. TFC fee is shown as the proposed
+/// Rs. 1,000 amount; online payment and official approval are not connected.
+class ClubRegistrationScreen extends StatefulWidget {
+  const ClubRegistrationScreen({super.key, required this.urdu});
+  final bool urdu;
+  @override
+  State<ClubRegistrationScreen> createState() => _ClubRegistrationScreenState();
+}
+
+class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _clubName = TextEditingController();
+  final _manager = TextEditingController();
+  final _phone = TextEditingController();
+  final _address = TextEditingController();
+  final _founded = TextEditingController();
+  bool _saving = false;
+  String tr(String en, String ur) => widget.urdu ? ur : en;
+
+  @override
+  void dispose() {
+    _clubName.dispose();
+    _manager.dispose();
+    _phone.dispose();
+    _address.dispose();
+    _founded.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveClubDraft() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    try {
+      final store = TfcLocalStore();
+      final clubs = await store.clubs();
+      final now = DateTime.now().toUtc().toIso8601String();
+      clubs.add(TfcClub(
+        id: 'club-draft-${DateTime.now().microsecondsSinceEpoch}',
+        name: _clubName.text.trim(),
+        chairmanName: _manager.text.trim(),
+        contactPhone: _phone.text.trim(),
+        address: _address.text.trim(),
+        foundedOn: _founded.text.trim(),
+        status: TfcApprovalStatus.draft,
+        createdAt: now,
+        updatedAt: now,
+      ));
+      await store.saveClubs(clubs);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr('Club draft saved on this device. Submit to TFC will be enabled with secure accounts.', 'کلب کی ابتدائی درخواست اس موبائل میں محفوظ ہوگئی۔ TFC کو باقاعدہ جمع کروانے کا عمل محفوظ اکاؤنٹس کے بعد فعال ہوگا۔')),
+      ));
+      Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr('Could not save club draft: $e', 'کلب کی درخواست محفوظ نہیں ہو سکی: $e')),
+      ));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: widget.urdu ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(tr('Club Registration', 'کلب رجسٹریشن')),
+          backgroundColor: forest,
+        ),
+        body: SafeArea(
+          child: Form(
+            key: _formKey,
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: gold.withValues(alpha: .10),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: gold.withValues(alpha: .35)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(tr('Register your football club with TFC', 'اپنے فٹبال کلب کو TFC کے ساتھ رجسٹر کروائیں'),
+                        style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 15)),
+                      const SizedBox(height: 8),
+                      Text(tr('Proposed registration fee', 'مجوزہ رجسٹریشن فیس'),
+                        style: const TextStyle(color: muted, fontSize: 11)),
+                      const SizedBox(height: 3),
+                      Text('Rs. 1,000', style: const TextStyle(color: paleGold, fontSize: 23, fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 7),
+                      Text(tr('The fee is recorded as the proposed amount. Online payment and final TFC approval are not active yet.', 'یہ مجوزہ فیس ہے۔ آن لائن ادائیگی اور TFC کی حتمی منظوری کا نظام ابھی فعال نہیں ہے۔'),
+                        style: const TextStyle(color: muted, fontSize: 11, height: 1.4)),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                _clubField(_clubName, tr('Club name *', 'کلب کا نام *'), required: true),
+                const SizedBox(height: 13),
+                _clubField(_manager, tr('Owner / club manager name *', 'مالک / کلب مینیجر کا نام *'), required: true),
+                const SizedBox(height: 13),
+                _clubField(_phone, tr('Contact phone *', 'رابطہ نمبر *'), required: true, keyboard: TextInputType.phone),
+                const SizedBox(height: 13),
+                _clubField(_address, tr('Club location / address', 'کلب کا مقام / پتہ')),
+                const SizedBox(height: 13),
+                _clubField(_founded, tr('Founded date (YYYY-MM-DD)', 'قیام کی تاریخ (سال-مہینہ-دن)'), hint: '2018-01-01'),
+                const SizedBox(height: 22),
+                SizedBox(
+                  height: 52,
+                  child: FilledButton.icon(
+                    onPressed: _saving ? null : _saveClubDraft,
+                    icon: _saving ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.save_rounded),
+                    label: Text(tr('Save Club Draft', 'کلب کا مسودہ محفوظ کریں')),
+                    style: FilledButton.styleFrom(backgroundColor: gold, foregroundColor: ink),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _clubField(TextEditingController controller, String label, {bool required = false, String? hint, TextInputType keyboard = TextInputType.text}) {
     return TextFormField(
       controller: controller,
       keyboardType: keyboard,
