@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/tfc_local_store.dart';
 import '../models/tfc_models.dart';
+import '../models/tfc_season_standings.dart';
 
 const _bg = Color(0xFF06130F);
 const _green = Color(0xFF08291D);
@@ -40,6 +41,34 @@ class _TfcMatchCentreScreenState extends State<TfcMatchCentreScreen> {
 
   String _teamName(String id) => id;
 
+  String _teamKey(String name) => name.trim().toLowerCase();
+
+  Future<void> _syncSeasonStanding(TfcMatch match) async {
+    final tournament = _tournaments.where((t) => t.id == match.tournamentId).firstOrNull;
+    final records = await _store.seasonMatches();
+    records.removeWhere((r) => r.id == 'match-${match.id}');
+    if (match.status == TfcMatchStatus.fullTime && tournament != null) {
+      final kickoffYear = match.kickoff != null && match.kickoff!.length >= 4
+          ? int.tryParse(match.kickoff!.substring(0, 4))
+          : null;
+      final year = int.tryParse(tournament.season ?? '') ?? kickoffYear ?? DateTime.now().year;
+      records.add(TfcSeasonMatchRecord(
+        id: 'match-${match.id}',
+        seasonYear: year,
+        tournamentName: tournament.name,
+        homeTeamId: _teamKey(match.homeClubId),
+        homeTeamName: match.homeClubId,
+        awayTeamId: _teamKey(match.awayClubId),
+        awayTeamName: match.awayClubId,
+        homeGoals: match.homeScore,
+        awayGoals: match.awayScore,
+        matchDate: match.kickoff ?? DateTime.now().toIso8601String().substring(0, 10),
+        isConfirmed: false,
+      ));
+    }
+    await _store.saveSeasonMatches(records);
+  }
+
   Future<void> _addMatch() async {
     if (_tournaments.isEmpty) {
       _message(tr('Create a tournament first, then add its fixtures.', 'پہلے ٹورنامنٹ بنائیں، پھر اس کے میچ شامل کریں۔'));
@@ -52,6 +81,7 @@ class _TfcMatchCentreScreenState extends State<TfcMatchCentreScreen> {
     if (result == null) return;
     final updated = [..._matches, result];
     await _store.saveMatches(updated);
+    await _syncSeasonStanding(result);
     if (!mounted) return;
     setState(() => _matches = updated);
   }
