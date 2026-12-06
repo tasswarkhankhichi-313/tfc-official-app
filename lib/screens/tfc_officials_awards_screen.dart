@@ -10,14 +10,15 @@ const _pale = Color(0xFFF2D995);
 /// Offline directory and honours drafts. These entries are local to this
 /// device until the authenticated TFC backend is connected.
 class TfcOfficialsAwardsScreen extends StatefulWidget {
-  const TfcOfficialsAwardsScreen({super.key, required this.urdu});
+  const TfcOfficialsAwardsScreen({super.key, required this.urdu, this.initialTab = 0});
   final bool urdu;
+  final int initialTab;
   @override
   State<TfcOfficialsAwardsScreen> createState() => _TfcOfficialsAwardsScreenState();
 }
 
 class _TfcOfficialsAwardsScreenState extends State<TfcOfficialsAwardsScreen> with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 2, vsync: this);
+  late final TabController _tabs = TabController(length: 2, vsync: this, initialIndex: widget.initialTab.clamp(0, 1));
   final List<Map<String, String>> _officials = [];
   final List<Map<String, String>> _honours = [];
   bool _loading = true;
