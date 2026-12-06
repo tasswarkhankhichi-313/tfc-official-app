@@ -321,12 +321,12 @@ class _TfcShellState extends State<TfcShell> {
             _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen()))),
             _actionCard(Icons.scoreboard_rounded, tr('Live Scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), () => setState(() => selected = 2)),
             _actionCard(Icons.groups_rounded, tr('Our Clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3)),
-            _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑی رجسٹریشن'), tr('Join a club','کلب میں شمولیت'), () => _openPlayerRegistration()),
+            _actionCard(Icons.people_alt_rounded, tr('Players','کھلاڑی'), tr('Registration & directory','رجسٹریشن اور ڈائریکٹری'), () => _openPlayerHub()),
             _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register club','کلب رجسٹر کریں'), () => _openClubRegistration()),
             _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Stats & reports','اعداد و شمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
             _actionCard(Icons.military_tech_rounded, tr('Officials & Honours','آفیشلز اور اعزازات'), tr('Referees, coaches & legends','ریفریز، کوچز اور لیجنڈز'), () => _openOfficialsAwards(0)),
             _actionCard(Icons.gavel_rounded, tr('Rules & Regulations','قواعد و ضوابط'), tr('TFC Rules 2026','TFC قوانین 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
-            _actionCard(Icons.people_alt_rounded, tr('Player Directory','کھلاڑیوں کی ڈائریکٹری'), tr('Search registered players','رجسٹرڈ کھلاڑی تلاش کریں'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerDirectoryScreen(urdu: widget.urdu)))),
+                        _actionCard(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), tr('Match photos & videos','میچز کی تصاویر اور ویڈیوز'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcMediaGalleryScreen(urdu: widget.urdu)))),
 
           ],
         ),
@@ -480,7 +480,7 @@ THE PRIDE.''','''کھیل۔
       _service(Icons.sports_rounded, tr('Referee Centre','ریفری سینٹر'), () => _openOfficialsAwards(0)),
       _service(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), () => _openOfficialsAwards(1)),
       _service(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerTransfersScreen(urdu: widget.urdu)))),
-      _service(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcMediaGalleryScreen(urdu: widget.urdu)))),
+      
       _service(Icons.contact_support_rounded, tr('Contact TFC','ٹی ایف سی سے رابطہ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcContactScreen(urdu: widget.urdu)))),
       _service(Icons.gavel_rounded, tr('Rules & Regulations 2026','قواعد و ضوابط 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
       _service(Icons.emoji_events_rounded, tr('Annual Tournament Archive','سالانہ ٹورنامنٹ ریکارڈ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualTournamentArchiveScreen(urdu: widget.urdu)))),
@@ -520,6 +520,48 @@ THE PRIDE.''','''کھیل۔
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => TfcOfficialsAwardsScreen(urdu: widget.urdu, initialTab: tab),
     )).then((_) {});
+  }
+
+  Future<void> _openPlayerHub() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: forest,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(tr('Players','کھلاڑی'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+              const SizedBox(height: 12),
+              ListTile(
+                leading: const Icon(Icons.person_add_alt_1_rounded, color: gold),
+                title: Text(tr('Player Registration','کھلاڑی رجسٹریشن')),
+                subtitle: Text(tr('Register or submit your player details','رجسٹریشن یا کھلاڑی کی معلومات جمع کریں')),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  _openPlayerRegistration();
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.groups_rounded, color: gold),
+                title: Text(tr('Player Directory','کھلاڑیوں کی ڈائریکٹری')),
+                subtitle: Text(tr('Search registered players and clubs','رجسٹرڈ کھلاڑی اور کلب تلاش کریں')),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => TfcPlayerDirectoryScreen(urdu: widget.urdu),
+                  ));
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _openPlayerRegistration() async {
