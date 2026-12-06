@@ -346,7 +346,10 @@ class _TfcShellState extends State<TfcShell> {
       boxShadow: [BoxShadow(color: emerald.withValues(alpha: .23), blurRadius: 28, offset: const Offset(0, 12))],
     ),
     child: Stack(children: [
-      Positioned(right: -30, top: -46, child: Icon(Icons.sports_soccer_rounded, size: 210, color: Colors.white.withValues(alpha: .045))),
+      Positioned(right: -30, top: -46, child: Icon(Icons.sports_soccer_rounded, size: 210, color: Colors.white.withValues(alpha: .055))),
+      Positioned(right: 115, bottom: -28, child: Transform.rotate(angle: -.22, child: Icon(Icons.directions_run_rounded, size: 190, color: paleGold.withValues(alpha: .075)))),
+      Positioned(left: 170, top: -18, child: Icon(Icons.groups_rounded, size: 150, color: Colors.white.withValues(alpha: .035))),
+      Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(center: const Alignment(0.72, 0.2), radius: .9, colors: [Color(0x443DBB82), Colors.transparent, Color(0x22000000)]))))),
       Positioned(left: -38, bottom: -85, child: Container(width: 210, height: 210, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: gold.withValues(alpha: .12), width: 22)))),
       Padding(padding: const EdgeInsets.fromLTRB(22, 18, 22, 18), child: Row(children: [
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -397,14 +400,20 @@ THE PRIDE.''','''کھیل۔
     color: const Color(0xFF102B20),
     borderRadius: BorderRadius.circular(21),
     child: InkWell(onTap: action, borderRadius: BorderRadius.circular(21), child: Container(
+      clipBehavior: Clip.antiAlias,
       padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(21), border: Border.all(color: gold.withValues(alpha: .22)), gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF143D2B), Color(0xFF0B2118)])),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(21), border: Border.all(color: gold.withValues(alpha: .26)), gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF15513A), Color(0xFF0D3023), Color(0xFF081D16)])),
+      child: Stack(children: [
+        Positioned(right: -20, top: 8, child: Icon(Icons.sports_soccer_rounded, size: 118, color: Colors.white.withValues(alpha: .045))),
+        Positioned(right: 34, bottom: -30, child: Transform.rotate(angle: -.25, child: Icon(Icons.directions_run_rounded, size: 105, color: paleGold.withValues(alpha: .055)))),
+        Positioned(left: 75, top: -34, child: Container(width: 120, height: 120, decoration: BoxDecoration(shape: BoxShape.circle, gradient: RadialGradient(colors: [Color(0x333CBF83), Colors.transparent])))),
+        Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
         Container(width: 39, height: 39, decoration: BoxDecoration(color: gold.withValues(alpha: .14), borderRadius: BorderRadius.circular(13), border: Border.all(color: gold.withValues(alpha: .35))), child: Icon(icon, color: paleGold, size: 21)),
         const Spacer(),
         Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13)),
         const SizedBox(height: 3),
-        Text(subtitle, style: const TextStyle(color: muted, fontSize: 10)),
+        Text(subtitle, style: const TextStyle(color: Color(0xFFB7C9BF), fontSize: 10)),
+      ]),
       ]),
     )),
   );
