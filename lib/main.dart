@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'models/tfc_models.dart';
 import 'data/tfc_local_store.dart';
@@ -379,7 +380,7 @@ class _TfcShellState extends State<TfcShell> {
       _ => _morePage(),
     };
     return Scaffold(
-      body: SafeArea(top: false, child: page),
+      body: SafeArea(top: true, child: page),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(color: Color(0xFF091D15), border: Border(top: BorderSide(color: Color(0x2ED7B45A)))),
         child: NavigationBar(
@@ -434,7 +435,7 @@ class _TfcShellState extends State<TfcShell> {
   );
 
   Widget _topBar() => Container(
-    padding: const EdgeInsets.fromLTRB(17, 45, 17, 9),
+    padding: const EdgeInsets.fromLTRB(17, 8, 17, 9),
     decoration: const BoxDecoration(
       gradient: LinearGradient(colors: [Color(0xFF063B29), Color(0xFF031C14)], begin: Alignment.topCenter, end: Alignment.bottomCenter),
       border: Border(bottom: BorderSide(color: gold, width: 1)),
@@ -465,20 +466,11 @@ class _TfcShellState extends State<TfcShell> {
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(25),
-      border: Border.all(color: gold, width: 1.4),
-      gradient: const LinearGradient(
-        begin: Alignment.topLeft, end: Alignment.bottomRight,
-        colors: [Color(0xFF28664A), Color(0xFF0A3828), Color(0xFF041A12)],
-      ),
-      boxShadow: [BoxShadow(color: emerald.withValues(alpha: .25), blurRadius: 18, offset: const Offset(0, 7))],
+      border: Border.all(color: gold, width: 1.5),
+      boxShadow: [BoxShadow(color: emerald.withValues(alpha: .28), blurRadius: 18, offset: const Offset(0, 7))],
     ),
     child: Stack(children: [
-      Positioned.fill(child: CustomPaint(painter: _StadiumPainter())),
-      Positioned(right: 18, bottom: -18, child: Transform.rotate(
-        angle: -.18,
-        child: Icon(Icons.sports_soccer_rounded, size: 130, color: Colors.white.withValues(alpha: .15)),
-      )),
-      Positioned(right: 94, top: 18, child: Icon(Icons.directions_run_rounded, size: 150, color: paleGold.withValues(alpha: .15))),
+      Positioned.fill(child: SvgPicture.asset('assets/images/tfc_hero.svg', fit: BoxFit.cover)),
       Positioned(right: 13, top: 18, child: Container(
         width: 92, height: 92, padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xDD061D14), border: Border.all(color: gold, width: 3)),
@@ -488,17 +480,17 @@ class _TfcShellState extends State<TfcShell> {
         crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-            decoration: BoxDecoration(color: const Color(0x553E9B69), borderRadius: BorderRadius.circular(20), border: Border.all(color: gold)),
+            decoration: BoxDecoration(color: const Color(0xAA16472F), borderRadius: BorderRadius.circular(20), border: Border.all(color: gold)),
             child: Text(tr('OFFICIAL DIGITAL PLATFORM','آفیشل ڈیجیٹل پلیٹ فارم'), style: const TextStyle(color: paleGold, fontSize: 8, fontWeight: FontWeight.w900, letterSpacing: .5))),
           const SizedBox(height: 11),
-          Text(tr('THE GAME.\nTHE COMMUNITY.\nTHE PRIDE.','کھیل۔\nکمیونٹی۔\nہماری پہچان۔'),
-            style: const TextStyle(color: Colors.white, fontSize: 22, height: 1.08, fontWeight: FontWeight.w900, letterSpacing: .1)),
+          Text(tr('THE GAME.\\nTHE COMMUNITY.\\nTHE PRIDE.','کھیل۔\\nکمیونٹی۔\\nہماری پہچان۔'),
+            style: const TextStyle(color: Colors.white, fontSize: 22, height: 1.08, fontWeight: FontWeight.w900, letterSpacing: .1, shadows: [Shadow(color: Colors.black87, blurRadius: 8)])),
           const SizedBox(height: 7),
-          Text(tr('Welcome to TFC','ٹی ایف سی میں خوش آمدید'), style: const TextStyle(color: paleGold, fontSize: 11, fontWeight: FontWeight.w700)),
+          Text(tr('Welcome to TFC','ٹی ایف سی میں خوش آمدید'), style: const TextStyle(color: paleGold, fontSize: 11, fontWeight: FontWeight.w700, shadows: [Shadow(color: Colors.black, blurRadius: 5)])),
           const SizedBox(height: 9),
           OutlinedButton(
             onPressed: () => setState(() => selected = 2),
-            style: OutlinedButton.styleFrom(foregroundColor: paleGold, side: const BorderSide(color: gold), padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), minimumSize: Size.zero),
+            style: OutlinedButton.styleFrom(foregroundColor: paleGold, side: const BorderSide(color: gold), backgroundColor: const Color(0x66051D14), padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), minimumSize: Size.zero),
             child: Text(tr('Explore TFC   →','ٹی ایف سی دیکھیں   ←'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800)),
           ),
         ],
@@ -514,10 +506,10 @@ class _TfcShellState extends State<TfcShell> {
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(23),
       border: Border.all(color: gold, width: 1.3),
-      gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF092D3A), Color(0xFF0C392A), Color(0xFF092317)]),
     ),
     child: Stack(children: [
-      Positioned.fill(child: CustomPaint(painter: _StadiumPainter(night: true))),
+      Positioned.fill(child: SvgPicture.asset('assets/images/tfc_matchday.svg', fit: BoxFit.cover)),
+      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: Colors.black.withValues(alpha: .20)))),
       Column(children: [
         Row(children: [
           const Icon(Icons.calendar_month_rounded, color: gold, size: 19), const SizedBox(width: 7),
@@ -535,7 +527,7 @@ class _TfcShellState extends State<TfcShell> {
         const Divider(color: Color(0x55FFFFFF), height: 12),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           const Icon(Icons.info_outline_rounded, size: 14, color: Colors.white70), const SizedBox(width: 7),
-          Flexible(child: Text(tr('Fixtures will appear when published by TFC','ٹی ایف سی کی جانب سے شیڈول جاری ہونے پر یہاں دکھایا جائے گا'), textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 9))),
+          Flexible(child: Text(tr('Fixtures will appear when published by TFC','ٹی ایف سی کی جانب سے شیڈول جاری ہونے پر یہاں دکھایا جائے گا'), textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700))),
         ]),
       ]),
     ]),
@@ -574,8 +566,8 @@ class _TfcShellState extends State<TfcShell> {
           }),
       ),
       child: Stack(children: [
-        Positioned.fill(child: CustomPaint(painter: _CardArtPainter(art))),
-        Positioned(right: 5, top: 7, child: Icon(icon, size: 49, color: Colors.white.withValues(alpha: .22))),
+        Positioned.fill(child: SvgPicture.asset(switch (art) { 0 => 'assets/images/tfc_card_tournaments.svg', 1 => 'assets/images/tfc_card_live_scores.svg', 2 => 'assets/images/tfc_card_clubs.svg', 3 => 'assets/images/tfc_card_players.svg', 4 => 'assets/images/tfc_card_club_registration.svg', _ => 'assets/images/tfc_card_annual_overview.svg' }, fit: BoxFit.cover)),
+        Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.black.withValues(alpha: .02), Colors.black.withValues(alpha: .48)])))),
         Positioned(left: 10, top: 10, child: Container(width: 37, height: 37,
           decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xAA08271B), border: Border.all(color: gold, width: 1.2)),
           child: Icon(icon, color: paleGold, size: 20))),
