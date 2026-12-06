@@ -5,6 +5,7 @@ import 'data/tfc_local_store.dart';
 import 'data/tfc_rules_2026.dart';
 import 'screens/tfc_annual_tournament_archive_screen.dart';
 import 'screens/tfc_season_standings_screen.dart';
+import 'screens/tfc_annual_overview_screen.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -306,6 +307,7 @@ class _TfcShellState extends State<TfcShell> {
         _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3)),
         _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت'), () => _openPlayerRegistration()),
         _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register your football club','اپنا فٹبال کلب رجسٹر کریں'), () => _openClubRegistration()),
+        _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ مجموعی جائزہ'), tr('Clubs, players & season data','کلبز، کھلاڑی اور سالانہ ریکارڈ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
       ])),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('OFFICIAL DESK','آفیشل ڈیسک'), tr('News, notices & announcements','خبریں، نوٹس اور اعلانات')))),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: _newsCard())),
