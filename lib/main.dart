@@ -10,6 +10,7 @@ import 'screens/tfc_tournaments_screen.dart';
 import 'screens/tfc_match_centre_screen.dart';
 import 'screens/tfc_officials_awards_screen.dart';
 import 'screens/tfc_player_transfers_screen.dart';
+import 'screens/tfc_local_admin_review_screen.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -469,7 +470,7 @@ THE PRIDE.''','''کھیل۔
     SliverToBoxAdapter(child: _topBar()),
     SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.all(20), child: _sectionTitle(tr('TFC SERVICES','ٹی ایف سی سروسز'), tr('Official committee platform','کمیٹی کا آفیشل پلیٹ فارم')))),
     SliverList(delegate: SliverChildListDelegate([
-      _service(Icons.admin_panel_settings_rounded, tr('Committee & Staff','کمیٹی اور اسٹاف'), () => _notice(tr('Staff access','اسٹاف رسائی'))),
+      _service(Icons.admin_panel_settings_rounded, tr('Committee & Staff','کمیٹی اور اسٹاف'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcLocalAdminReviewScreen(urdu: widget.urdu)))),
       _service(Icons.sports_rounded, tr('Referee Centre','ریفری سینٹر'), () => _openOfficialsAwards(0)),
       _service(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), () => _openOfficialsAwards(1)),
       _service(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerTransfersScreen(urdu: widget.urdu)))),
