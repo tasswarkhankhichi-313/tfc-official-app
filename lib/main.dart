@@ -259,6 +259,104 @@ class _TfcSplashGateState extends State<TfcSplashGate>
       );
 }
 
+class _StadiumPainter extends CustomPainter {
+  _StadiumPainter({this.night = false});
+  final bool night;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final sky = Paint()..shader = LinearGradient(
+      begin: Alignment.topCenter, end: Alignment.bottomCenter,
+      colors: night
+          ? const [Color(0xFF061D31), Color(0xFF123D42), Color(0xFF17452D)]
+          : const [Color(0xFFB16B45), Color(0xFF376B4B), Color(0xFF0A2A1B)],
+    ).createShader(Offset.zero & size);
+    canvas.drawRect(Offset.zero & size, sky);
+    final light = Paint()..color = const Color(0xFFFFF4C6).withValues(alpha: .65);
+    for (final x in [size.width * .12, size.width * .78]) {
+      canvas.drawCircle(Offset(x, size.height * .18), 3.2, light);
+      for (var i = 0; i < 5; i++) {
+        canvas.drawLine(Offset(x - 9 + i * 4.5, size.height * .18), Offset(x - 15 + i * 7, size.height * .42), Paint()..color = light.color.withValues(alpha: .08)..strokeWidth = 1);
+      }
+    }
+    final stands = Paint()..color = const Color(0xFF061B19).withValues(alpha: .48);
+    canvas.drawRect(Rect.fromLTWH(0, size.height * .49, size.width, size.height * .17), stands);
+    final field = Path()
+      ..moveTo(size.width * .08, size.height * .65)
+      ..lineTo(size.width * .92, size.height * .65)
+      ..lineTo(size.width * 1.18, size.height * 1.12)
+      ..lineTo(-size.width * .18, size.height * 1.12)
+      ..close();
+    canvas.drawPath(field, Paint()..shader = const LinearGradient(colors: [Color(0xFF3D8A43), Color(0xFF0C4C2B)]).createShader(Offset.zero & size));
+    final lines = Paint()..color = Colors.white.withValues(alpha: .38)..style = PaintingStyle.stroke..strokeWidth = 1;
+    canvas.drawLine(Offset(size.width * .5, size.height * .65), Offset(size.width * .5, size.height), lines);
+    canvas.drawOval(Rect.fromCenter(center: Offset(size.width * .5, size.height * .77), width: size.width * .16, height: size.height * .12), lines);
+    canvas.drawRect(Rect.fromLTWH(size.width * .34, size.height * .66, size.width * .32, size.height * .08), lines);
+    final shade = Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.black.withValues(alpha: .05), Colors.black.withValues(alpha: .42)]).createShader(Offset.zero & size);
+    canvas.drawRect(Offset.zero & size, shade);
+  }
+
+  @override
+  bool shouldRepaint(covariant _StadiumPainter oldDelegate) => oldDelegate.night != night;
+}
+
+class _CardArtPainter extends CustomPainter {
+  _CardArtPainter(this.kind);
+  final int kind;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final goldPaint = Paint()..color = const Color(0xFFFFD66E).withValues(alpha: .65);
+    final soft = Paint()..color = Colors.white.withValues(alpha: .10);
+    final cx = size.width * .73;
+    final cy = size.height * .43;
+    if (kind == 0) {
+      final cup = Path()
+        ..moveTo(cx - 13, cy - 20)..lineTo(cx + 13, cy - 20)
+        ..lineTo(cx + 9, cy + 5)..lineTo(cx + 4, cy + 13)
+        ..lineTo(cx + 4, cy + 22)..lineTo(cx - 4, cy + 22)
+        ..lineTo(cx - 4, cy + 13)..lineTo(cx - 9, cy + 5)..close();
+      canvas.drawPath(cup, goldPaint);
+      canvas.drawArc(Rect.fromCircle(center: Offset(cx - 14, cy - 7), radius: 10), 1.2, 4.2, false, Paint()..color = goldPaint.color..style = PaintingStyle.stroke..strokeWidth = 4);
+      canvas.drawArc(Rect.fromCircle(center: Offset(cx + 14, cy - 7), radius: 10), -1.2, 4.2, false, Paint()..color = goldPaint.color..style = PaintingStyle.stroke..strokeWidth = 4);
+      canvas.drawRect(Rect.fromCenter(center: Offset(cx, cy + 27), width: 25, height: 5), goldPaint);
+    } else if (kind == 1) {
+      canvas.drawCircle(Offset(cx, cy), 25, soft);
+      for (var i = -2; i <= 2; i++) {
+        canvas.drawLine(Offset(cx - 25, cy + i * 10), Offset(cx + 25, cy + i * 10), goldPaint..strokeWidth = 1.2);
+        canvas.drawLine(Offset(cx + i * 10, cy - 25), Offset(cx + i * 10, cy + 25), goldPaint..strokeWidth = 1.2);
+      }
+      canvas.drawCircle(Offset(cx, cy), 13, Paint()..color = Colors.white.withValues(alpha: .5));
+    } else if (kind == 2) {
+      for (var i = 0; i < 3; i++) {
+        final p = Paint()..color = const Color(0xFFB7D0B8).withValues(alpha: .25 + i * .08);
+        canvas.drawRect(Rect.fromLTWH(cx - 31 + i * 26, cy - 9 + (i % 2) * 4, 19, 38 - (i % 2) * 8), p);
+        canvas.drawRect(Rect.fromLTWH(cx - 27 + i * 26, cy - 18 + (i % 2) * 4, 11, 9), p);
+      }
+    } else if (kind == 3) {
+      canvas.drawCircle(Offset(cx, cy + 4), 24, Paint()..color = const Color(0xFF0B2117).withValues(alpha: .35));
+      canvas.drawCircle(Offset(cx, cy - 16), 12, goldPaint);
+      final body = Path()..moveTo(cx - 23, cy + 25)..quadraticBezierTo(cx - 20, cy - 5, cx, cy - 4)..quadraticBezierTo(cx + 20, cy - 5, cx + 23, cy + 25)..close();
+      canvas.drawPath(body, goldPaint);
+      canvas.drawCircle(Offset(cx + 27, cy + 25), 12, Paint()..color = Colors.white.withValues(alpha: .7));
+    } else if (kind == 4) {
+      canvas.drawRect(Rect.fromLTWH(cx - 31, cy - 5, 62, 38), soft);
+      canvas.drawLine(Offset(cx - 31, cy + 12), Offset(cx + 31, cy + 12), goldPaint..strokeWidth = 1);
+      canvas.drawLine(Offset(cx, cy - 5), Offset(cx, cy + 33), goldPaint..strokeWidth = 1);
+      canvas.drawCircle(Offset(cx, cy + 12), 9, Paint()..color = goldPaint.color..style = PaintingStyle.stroke..strokeWidth = 1.5);
+    } else {
+      for (var i = 0; i < 4; i++) {
+        canvas.drawRect(Rect.fromLTWH(cx - 30 + i * 17, cy + 22 - i * 12, 11, 24 + i * 12), goldPaint);
+      }
+      final arrow = Path()..moveTo(cx - 29, cy + 3)..lineTo(cx - 3, cy - 14)..lineTo(cx + 8, cy - 3)..lineTo(cx + 30, cy - 29);
+      canvas.drawPath(arrow, Paint()..color = Colors.white.withValues(alpha: .75)..style = PaintingStyle.stroke..strokeWidth = 3..strokeCap = StrokeCap.round);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CardArtPainter oldDelegate) => oldDelegate.kind != kind;
+}
+
 class TfcShell extends StatefulWidget {
   const TfcShell({super.key, required this.urdu, required this.onLanguage});
   final bool urdu;
@@ -324,7 +422,7 @@ class _TfcShellState extends State<TfcShell> {
             _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3), 2),
             _actionCard(Icons.people_alt_rounded, tr('Players','کھلاڑی'), tr('Registration & directory','رجسٹریشن اور ڈائریکٹری'), () => _openPlayerHub(), 3),
             _actionCard(Icons.add_business_rounded, tr('Club registration','کلب رجسٹریشن'), tr('Register your club','اپنا کلب رجسٹر کریں'), () => _openClubRegistration(), 4),
-            _actionCard(Icons.analytics_rounded, tr('Annual overview','سالانہ جائزہ'), tr('Season stats & reports','سیزن کے اعدادوشمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)), 5),
+            _actionCard(Icons.analytics_rounded, tr('Annual overview','سالانہ جائزہ'), tr('Season stats & reports','سیزن کے اعدادوشمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu))), 5),
           ],
         ),
       ),
@@ -531,6 +629,7 @@ class _TfcShellState extends State<TfcShell> {
       _service(Icons.gavel_rounded, tr('Rules & Regulations 2026','قواعد و ضوابط 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
       _service(Icons.emoji_events_rounded, tr('Annual Tournament Archive','سالانہ ٹورنامنٹ ریکارڈ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualTournamentArchiveScreen(urdu: widget.urdu)))),
       _service(Icons.leaderboard_rounded, tr('Season Team Rankings','سالانہ ٹیم رینکنگ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcSeasonStandingsScreen(urdu: widget.urdu)))),
+      _service(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcMediaGalleryScreen(urdu: widget.urdu)))),
       const SizedBox(height: 25),
     ])),
   ]);
