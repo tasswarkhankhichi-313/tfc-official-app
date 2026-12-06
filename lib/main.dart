@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'models/tfc_models.dart';
 import 'data/tfc_local_store.dart';
@@ -470,7 +469,7 @@ class _TfcShellState extends State<TfcShell> {
       boxShadow: [BoxShadow(color: emerald.withValues(alpha: .28), blurRadius: 18, offset: const Offset(0, 7))],
     ),
     child: Stack(children: [
-      Positioned.fill(child: SvgPicture.asset('assets/images/tfc_hero.svg', fit: BoxFit.cover)),
+      Positioned.fill(child: Image.asset('assets/images/tfc_hero_photo.jpg', fit: BoxFit.cover)),
       Positioned(right: 13, top: 18, child: Container(
         width: 92, height: 92, padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xDD061D14), border: Border.all(color: gold, width: 3)),
@@ -508,7 +507,7 @@ class _TfcShellState extends State<TfcShell> {
       border: Border.all(color: gold, width: 1.3),
     ),
     child: Stack(children: [
-      Positioned.fill(child: SvgPicture.asset('assets/images/tfc_matchday.svg', fit: BoxFit.cover)),
+      Positioned.fill(child: Image.asset('assets/images/tfc_matchday_photo.jpg', fit: BoxFit.cover)),
       Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: Colors.black.withValues(alpha: .20)))),
       Column(children: [
         Row(children: [
@@ -647,7 +646,7 @@ class _TfcShellState extends State<TfcShell> {
           border: Border.all(color: gold, width: 1.15),
         ),
         child: Stack(children: [
-          Positioned.fill(child: SvgPicture.asset(imagePath, fit: BoxFit.cover)),
+          Positioned.fill(child: Image.asset(imagePath, fit: BoxFit.cover)),
           Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
               colors: [Colors.black.withValues(alpha: .04), Colors.black.withValues(alpha: .72)]),
