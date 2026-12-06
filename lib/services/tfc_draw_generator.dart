@@ -121,7 +121,7 @@ class TfcDrawGenerator {
 
   /// Convenience method for apps that only need the opening round.
   List<TfcDrawMatch> generateKnockout(List<String> teamNames) =>
-      generateKnockoutRounds(teamNames)[1];
+      generateKnockoutRounds(teamNames)[1]!;
 
   /// Generates a round-robin league schedule using the circle method.
   /// For odd team counts, one BYE slot is added each round.
