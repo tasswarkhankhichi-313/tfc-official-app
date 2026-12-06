@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'models/tfc_models.dart';
+import 'data/tfc_local_store.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -299,7 +301,7 @@ class _TfcShellState extends State<TfcShell> {
         _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => setState(() => selected = 2)),
         _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), () => setState(() => selected = 2)),
         _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3)),
-        _actionCard(Icons.badge_rounded, tr('Registration','رجسٹریشن'), tr('Players & clubs','کھلاڑی اور کلب'), () => _notice(tr('Registration','رجسٹریشن'))),
+        _actionCard(Icons.badge_rounded, tr('Registration','رجسٹریشن'), tr('Players & clubs','کھلاڑی اور کلب'), () => _openPlayerRegistration()),
       ])),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('OFFICIAL DESK','آفیشل ڈیسک'), tr('News, notices & announcements','خبریں، نوٹس اور اعلانات')))),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: _newsCard())),
@@ -463,6 +465,12 @@ class _TfcShellState extends State<TfcShell> {
       ),
     ),
   );
+  Future<void> _openPlayerRegistration() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => PlayerRegistrationScreen(urdu: widget.urdu),
+    ));
+  }
+
   void _notice(String title) {
     showDialog<void>(
       context: context,
@@ -485,3 +493,156 @@ class _TfcShellState extends State<TfcShell> {
     );
   }
 }
+
+
+/// Local draft registration UI. This does not authenticate a player or submit
+/// an official request to TFC; server-side approval will be connected later.
+class PlayerRegistrationScreen extends StatefulWidget {
+  const PlayerRegistrationScreen({super.key, required this.urdu});
+  final bool urdu;
+  @override
+  State<PlayerRegistrationScreen> createState() => _PlayerRegistrationScreenState();
+}
+
+class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _dob = TextEditingController();
+  final _phone = TextEditingController();
+  final _club = TextEditingController();
+  TfcPlayerPosition _position = TfcPlayerPosition.unknown;
+  bool _saving = false;
+  String tr(String en, String ur) => widget.urdu ? ur : en;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _dob.dispose();
+    _phone.dispose();
+    _club.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveDraft() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    try {
+      final store = TfcLocalStore();
+      final players = await store.players();
+      final now = DateTime.now().toUtc().toIso8601String();
+      players.add(TfcPlayer(
+        id: 'draft-${DateTime.now().microsecondsSinceEpoch}',
+        fullName: _name.text.trim(),
+        dateOfBirth: _dob.text.trim(),
+        clubId: _club.text.trim().isEmpty ? null : _club.text.trim(),
+        position: _position,
+        status: TfcApprovalStatus.draft,
+        createdAt: now,
+        updatedAt: now,
+      ));
+      await store.savePlayers(players);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr('Draft saved on this device. Official submission is not enabled yet.', 'ابتدائی درخواست اس موبائل میں محفوظ ہوگئی۔ سرکاری جمع کروانے کا عمل ابھی فعال نہیں۔')),
+      ));
+      Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Could not save draft: $e', 'درخواست محفوظ نہیں ہو سکی: $e'))));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isUrdu = widget.urdu;
+    return Directionality(
+      textDirection: isUrdu ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(tr('Player Registration', 'کھلاڑی کی رجسٹریشن')),
+          backgroundColor: forest,
+        ),
+        body: SafeArea(
+          child: Form(
+            key: _formKey,
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(15),
+                  decoration: BoxDecoration(
+                    color: gold.withValues(alpha: .10),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: gold.withValues(alpha: .35)),
+                  ),
+                  child: Text(
+                    tr('Create a player profile draft. This information stays on this device for now; official club and TFC approval will be added with secure accounts and server sync.', 'کھلاڑی کے پروفائل کا ابتدائی مسودہ بنائیں۔ فی الحال معلومات اسی موبائل میں محفوظ ہوں گی؛ کلب اور TFC کی سرکاری منظوری محفوظ اکاؤنٹس اور سرور سنک کے بعد شامل ہوگی۔'),
+                    style: const TextStyle(color: paleGold, height: 1.45, fontSize: 12),
+                  ),
+                ),
+                const SizedBox(height: 22),
+                _field(_name, tr('Player full name *', 'کھلاڑی کا پورا نام *'), required: true),
+                const SizedBox(height: 14),
+                _field(_dob, tr('Date of birth (YYYY-MM-DD)', 'تاریخ پیدائش (سال-مہینہ-دن)'), hint: '2005-08-21'),
+                const SizedBox(height: 14),
+                _field(_phone, tr('Contact phone (optional)', 'رابطہ نمبر (اختیاری)'), keyboard: TextInputType.phone),
+                const SizedBox(height: 14),
+                _field(_club, tr('Club name / ID (optional)', 'کلب کا نام / شناخت (اختیاری)')),
+                const SizedBox(height: 14),
+                DropdownButtonFormField<TfcPlayerPosition>(
+                  value: _position,
+                  decoration: InputDecoration(
+                    labelText: tr('Playing position', 'کھیلنے کی پوزیشن'),
+                    filled: true,
+                    fillColor: const Color(0xFF10271D),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  dropdownColor: forest,
+                  items: TfcPlayerPosition.values.map((p) => DropdownMenuItem(
+                    value: p,
+                    child: Text(switch (p) {
+                      TfcPlayerPosition.goalkeeper => tr('Goalkeeper', 'گول کیپر'),
+                      TfcPlayerPosition.defender => tr('Defender', 'ڈیفنڈر'),
+                      TfcPlayerPosition.midfielder => tr('Midfielder', 'مڈفیلڈر'),
+                      TfcPlayerPosition.forward => tr('Forward', 'فارورڈ'),
+                      TfcPlayerPosition.unknown => tr('Not selected', 'منتخب نہیں'),
+                    }),
+                  )).toList(),
+                  onChanged: (v) => setState(() => _position = v ?? TfcPlayerPosition.unknown),
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  height: 52,
+                  child: FilledButton.icon(
+                    onPressed: _saving ? null : _saveDraft,
+                    icon: _saving ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.save_rounded),
+                    label: Text(tr('Save Draft', 'مسودہ محفوظ کریں')),
+                    style: FilledButton.styleFrom(backgroundColor: gold, foregroundColor: ink),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _field(TextEditingController controller, String label, {bool required = false, String? hint, TextInputType keyboard = TextInputType.text}) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: keyboard,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        filled: true,
+        fillColor: const Color(0xFF10271D),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      validator: required ? (value) => value == null || value.trim().isEmpty ? tr('This field is required', 'یہ خانہ پُر کرنا ضروری ہے') : null : null,
+    );
+  }
+}
+
