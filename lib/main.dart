@@ -193,17 +193,40 @@ class _TfcSplashGateState extends State<TfcSplashGate>
             ),
           ),
           const Positioned(
-            bottom: 42,
+            bottom: 28,
             left: 0,
             right: 0,
-            child: Text(
-              'Powered by Zarar Digital Art',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: muted,
-                fontSize: 11,
-                letterSpacing: .5,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset(
+                  'assets/images/Zarar_Digital_Art_Logo.png',
+                  width: 74,
+                  height: 74,
+                  fit: BoxFit.contain,
+                ),
+                SizedBox(height: 5),
+                Text(
+                  'Designed & Developed by',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: muted,
+                    fontSize: 9,
+                    letterSpacing: .3,
+                  ),
+                ),
+                SizedBox(height: 3),
+                Text(
+                  'ZARAR DIGITAL ART',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: paleGold,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.1,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
