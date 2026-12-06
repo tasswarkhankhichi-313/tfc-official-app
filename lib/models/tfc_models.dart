@@ -87,17 +87,21 @@ class TfcClub {
 }
 
 class TfcTournament {
-  const TfcTournament({required this.id, required this.name, required this.format, this.season, this.startDate, this.endDate, this.status = TfcApprovalStatus.draft});
+  const TfcTournament({required this.id, required this.name, required this.format, this.season, this.startDate, this.endDate, this.status = TfcApprovalStatus.draft, this.teamNames = const [], this.drawData = const {}});
   final String id, name;
   final TfcTournamentFormat format;
   final String? season, startDate, endDate;
   final TfcApprovalStatus status;
-  Map<String, Object?> toJson() => {'id': id, 'name': name, 'format': format.name, 'season': season, 'startDate': startDate, 'endDate': endDate, 'status': status.name};
+  final List<String> teamNames;
+  final Map<String, Object?> drawData;
+  Map<String, Object?> toJson() => {'id': id, 'name': name, 'format': format.name, 'season': season, 'startDate': startDate, 'endDate': endDate, 'status': status.name, 'teamNames': teamNames, 'drawData': drawData};
   factory TfcTournament.fromJson(Map<String, dynamic> json) => TfcTournament(
     id: json['id'] as String, name: json['name'] as String,
     format: TfcTournamentFormat.values.firstWhere((e) => e.name == json['format'], orElse: () => TfcTournamentFormat.league),
     season: json['season'] as String?, startDate: json['startDate'] as String?, endDate: json['endDate'] as String?,
     status: approvalStatusFromName(json['status'] as String?),
+    teamNames: (json['teamNames'] as List<dynamic>? ?? const []).map((e) => e.toString()).toList(),
+    drawData: Map<String, Object?>.from(json['drawData'] as Map? ?? const {}),
   );
 }
 
