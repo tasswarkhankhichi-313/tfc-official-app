@@ -66,20 +66,19 @@ class TfcDrawGenerator {
     return groups;
   }
 
-  /// Generates a single-elimination bracket. Non-power-of-two team counts
-  /// receive first-round byes so every team can reach the next full bracket.
-  List<TfcDrawMatch> generateKnockout(List<String> teamNames) {
+  /// Generates every knockout round. Later rounds contain winner placeholders
+  /// that are replaced with actual teams as results are entered.
+  Map<int, List<TfcDrawMatch>> generateKnockoutRounds(List<String> teamNames) {
     final teams = _validatedTeams(teamNames);
     final bracketSize = _nextPowerOfTwo(teams.length);
     final byeCount = bracketSize - teams.length;
-    final matches = <TfcDrawMatch>[];
+    final rounds = <int, List<TfcDrawMatch>>{};
+    final firstRound = <TfcDrawMatch>[];
     var matchNo = 1;
     var teamIndex = 0;
 
-    // Pair bye teams with an empty opponent slot; organizers can see who
-    // advances automatically. Remaining teams are paired normally.
     for (var i = 0; i < byeCount; i++) {
-      matches.add(TfcDrawMatch(
+      firstRound.add(TfcDrawMatch(
         round: 1,
         matchNumber: matchNo++,
         homeTeam: teams[teamIndex++],
@@ -87,15 +86,42 @@ class TfcDrawGenerator {
       ));
     }
     while (teamIndex < teams.length) {
-      matches.add(TfcDrawMatch(
+      firstRound.add(TfcDrawMatch(
         round: 1,
         matchNumber: matchNo++,
         homeTeam: teams[teamIndex++],
         awayTeam: teams[teamIndex++],
       ));
     }
-    return matches;
+    rounds[1] = firstRound;
+
+    var previousMatchCount = bracketSize ~/ 2;
+    var round = 2;
+    var previousRoundMatchNumbers = List<int>.generate(previousMatchCount, (i) => i + 1);
+    while (previousMatchCount > 1) {
+      final current = <TfcDrawMatch>[];
+      final currentCount = previousMatchCount ~/ 2;
+      for (var i = 0; i < currentCount; i++) {
+        final left = previousRoundMatchNumbers[i * 2];
+        final right = previousRoundMatchNumbers[i * 2 + 1];
+        current.add(TfcDrawMatch(
+          round: round,
+          matchNumber: i + 1,
+          homeTeam: 'Winner of Round ${round - 1} Match $left',
+          awayTeam: 'Winner of Round ${round - 1} Match $right',
+        ));
+      }
+      rounds[round] = current;
+      previousMatchCount = currentCount;
+      previousRoundMatchNumbers = List<int>.generate(currentCount, (i) => i + 1);
+      round++;
+    }
+    return rounds;
   }
+
+  /// Convenience method for apps that only need the opening round.
+  List<TfcDrawMatch> generateKnockout(List<String> teamNames) =>
+      generateKnockoutRounds(teamNames)[1];
 
   /// Generates a round-robin league schedule using the circle method.
   /// For odd team counts, one BYE slot is added each round.
