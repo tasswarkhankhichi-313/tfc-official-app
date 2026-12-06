@@ -566,7 +566,7 @@ class _TfcShellState extends State<TfcShell> {
           }),
       ),
       child: Stack(children: [
-        Positioned.fill(child: SvgPicture.asset(switch (art) { 0 => 'assets/images/tfc_card_tournaments.svg', 1 => 'assets/images/tfc_card_live_scores.svg', 2 => 'assets/images/tfc_card_clubs.svg', 3 => 'assets/images/tfc_card_players.svg', 4 => 'assets/images/tfc_card_club_registration.svg', _ => 'assets/images/tfc_card_annual_overview.svg' }, fit: BoxFit.cover)),
+        Positioned.fill(child: Image.asset(switch (art) { 0 => 'assets/images/awards_legends.jpg', 1 => 'assets/images/referee_centre.jpg', 2 => 'assets/images/committee_staff.jpg', 3 => 'assets/images/player_transfers.jpg', 4 => 'assets/images/contact_tfc.jpg', _ => 'assets/images/season_team_rankings.jpg' }, fit: BoxFit.cover)),
         Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.black.withValues(alpha: .02), Colors.black.withValues(alpha: .48)])))),
         Positioned(left: 10, top: 10, child: Container(width: 37, height: 37,
           decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xAA08271B), border: Border.all(color: gold, width: 1.2)),
