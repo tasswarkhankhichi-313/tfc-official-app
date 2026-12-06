@@ -18,7 +18,7 @@ class _TfcSeasonStandingsScreenState extends State<TfcSeasonStandingsScreen> {
   late Future<List<TfcSeasonMatchRecord>> _future = _store.seasonMatches();
   String tr(String en,String ur)=>widget.urdu?ur:en;
 
-  Future<void> _reload()=>setState(()=>_future=_store.seasonMatches());
+  Future<void> _reload() async { setState(()=>_future=_store.seasonMatches()); }
 
   Future<void> _addResult() async {
     final added=await showDialog<bool>(
