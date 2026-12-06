@@ -192,7 +192,7 @@ class _TfcSplashGateState extends State<TfcSplashGate>
               ),
             ),
           ),
-          const Positioned(
+          Positioned(
             bottom: 28,
             left: 0,
             right: 0,
