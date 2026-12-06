@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/tfc_models.dart';
 import '../models/tfc_annual_records.dart';
+import '../models/tfc_season_standings.dart';
 
 /// Offline-first cache for development and offline browsing.
 /// This is NOT a secure multi-user database and must not be used for
@@ -14,6 +15,7 @@ class TfcLocalStore {
   static const _transfersKey = 'tfc.transfers.v1';
   static const _newsKey = 'tfc.news.v1';
   static const _annualRecordsKey = 'tfc.annualTournamentRecords.v1';
+  static const _seasonMatchesKey = 'tfc.seasonMatches.v1';
 
   Future<List<T>> _read<T>(String key, T Function(Map<String, dynamic>) decode) async {
     final prefs = await SharedPreferences.getInstance();
@@ -46,4 +48,6 @@ class TfcLocalStore {
   Future<void> saveNews(List<TfcNewsItem> value) => _write(_newsKey, value, (e) => e.toJson());
   Future<List<TfcAnnualTournamentRecord>> annualTournamentRecords() => _read(_annualRecordsKey, TfcAnnualTournamentRecord.fromJson);
   Future<void> saveAnnualTournamentRecords(List<TfcAnnualTournamentRecord> value) => _write(_annualRecordsKey, value, (e) => e.toJson());
+  Future<List<TfcSeasonMatchRecord>> seasonMatches() => _read(_seasonMatchesKey, TfcSeasonMatchRecord.fromJson);
+  Future<void> saveSeasonMatches(List<TfcSeasonMatchRecord> value) => _write(_seasonMatchesKey, value, (e) => e.toJson());
 }
