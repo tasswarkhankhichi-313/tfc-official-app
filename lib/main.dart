@@ -303,22 +303,39 @@ class _TfcShellState extends State<TfcShell> {
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('MATCHDAY CENTRE','میچ ڈے سینٹر'), tr('The home of TFC football','ٹی ایف سی فٹبال کا مرکز')))),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: _matchCard())),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('EXPLORE THE COMMITTEE','کمیٹی کی معلومات'), tr('Everything TFC, in one place','ٹی ایف سی کی تمام معلومات ایک جگہ')))),
-      SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 18), sliver: SliverGrid.count(crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.42, children: [
-        _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen()))),
-        _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), () => setState(() => selected = 2)),
-        _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3)),
-        _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت'), () => _openPlayerRegistration()),
-        _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register your football club','اپنا فٹبال کلب رجسٹر کریں'), () => _openClubRegistration()),
-        _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ مجموعی جائزہ'), tr('Clubs, players & season data','کلبز، کھلاڑی اور سالانہ ریکارڈ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
-      ])),
+      SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        sliver: SliverGrid.count(
+          crossAxisCount: 3,
+          mainAxisSpacing: 9,
+          crossAxisSpacing: 9,
+          childAspectRatio: .78,
+          children: [
+            _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen()))),
+            _actionCard(Icons.scoreboard_rounded, tr('Live Scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), () => setState(() => selected = 2)),
+            _actionCard(Icons.groups_rounded, tr('Our Clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3)),
+            _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑی رجسٹریشن'), tr('Join a club','کلب میں شمولیت'), () => _openPlayerRegistration()),
+            _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register club','کلب رجسٹر کریں'), () => _openClubRegistration()),
+            _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Stats & reports','اعداد و شمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
+            _actionCard(Icons.sports_rounded, tr('Referees & Coaches','ریفریز اور کوچز'), tr('Officials panel','آفیشلز پینل'), () => _notice(tr('Referees & Coaches','ریفریز اور کوچز'))),
+            _actionCard(Icons.gavel_rounded, tr('Rules & Regulations','قواعد و ضوابط'), tr('TFC Rules 2026','TFC قوانین 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
+            _actionCard(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), tr('Honours & profiles','اعزازات اور پروفائلز'), () => _notice(tr('Awards & Legends','اعزازات اور لیجنڈز'))),
+          ],
+        ),
+      ),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('OFFICIAL DESK','آفیشل ڈیسک'), tr('News, notices & announcements','خبریں، نوٹس اور اعلانات')))),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: _newsCard())),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(18, 14, 18, 28), child: _internationalCard())),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.only(bottom: 22), child: Center(child: Column(children: [
-        const Text('TANDLIANWALA FOOTBALL COMMITTEE', style: TextStyle(color: paleGold, fontWeight: FontWeight.w800, fontSize: 10, letterSpacing: 1.2)),
-        const SizedBox(height: 5),
-        const Text('Powered by Zarar Digital Art', style: TextStyle(color: muted, fontSize: 10)),
-      ])))),
+      SliverToBoxAdapter(child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 10, 18, 24),
+        child: Column(children: [
+          const Text('TANDLIANWALA FOOTBALL COMMITTEE', style: TextStyle(color: paleGold, fontWeight: FontWeight.w800, fontSize: 10, letterSpacing: 1.1)),
+          const SizedBox(height: 10),
+          Image.asset('assets/images/Zarar_Digital_Art_Logo.png', width: 76, height: 42, fit: BoxFit.contain),
+          const SizedBox(height: 4),
+          const Text('ZARAR DIGITAL ART', style: TextStyle(color: paleGold, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+        ]),
+      )),
     ],
   );
 
