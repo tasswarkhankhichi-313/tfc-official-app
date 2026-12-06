@@ -418,9 +418,9 @@ class _TfcShellState extends State<TfcShell> {
           childAspectRatio: 1.02,
           children: [
             _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), 'assets/images/annual_tournament_archive.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen()))),
-            _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), 'assets/images/media_gallery.jpg', () => setState(() => selected = 2)),
+            _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), 'assets/images/referee_centre.jpg', () => setState(() => selected = 2)),
             _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), 'assets/images/committee_staff.jpg', () => setState(() => selected = 3)),
-            _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑیوں کی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت کی درخواست'), 'assets/images/player_transfers.jpg', () => _openPlayerHub()),
+            _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑیوں کی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت کی درخواست'), 'assets/images/awards_legends.jpg', () => _openPlayerHub()),
             _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register your club','اپنا کلب رجسٹر کریں'), 'assets/images/contact_tfc.jpg', () => _openClubRegistration()),
             _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Season stats & reports','سیزن کے اعدادوشمار'), 'assets/images/season_team_rankings.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
             _actionCard(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), tr('Transfer & clearance','ٹرانسفر اور کلیئرنس'), 'assets/images/player_transfers.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerTransfersScreen(urdu: widget.urdu)))),
@@ -473,6 +473,7 @@ class _TfcShellState extends State<TfcShell> {
     ),
     child: Stack(children: [
       Positioned.fill(child: Image.asset('assets/images/tfc_hero_photo.jpg', fit: BoxFit.cover)),
+      Positioned.fill(child: ColoredBox(color: Colors.black.withValues(alpha: .38))),
       Positioned(right: 13, top: 18, child: Container(
         width: 92, height: 92, padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xDD061D14), border: Border.all(color: gold, width: 3)),
@@ -511,7 +512,7 @@ class _TfcShellState extends State<TfcShell> {
     ),
     child: Stack(children: [
       Positioned.fill(child: Image.asset('assets/images/tfc_matchday_photo.jpg', fit: BoxFit.cover)),
-      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: Colors.black.withValues(alpha: .20)))),
+      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: Colors.black.withValues(alpha: .46)))),
       Column(children: [
         Row(children: [
           const Icon(Icons.calendar_month_rounded, color: gold, size: 19), const SizedBox(width: 7),
@@ -565,12 +566,12 @@ class _TfcShellState extends State<TfcShell> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Opacity(opacity: .62, child: Image.asset(imagePath, fit: BoxFit.cover)),
+            Opacity(opacity: .48, child: Image.asset(imagePath, fit: BoxFit.cover)),
             DecoratedBox(decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Colors.black.withValues(alpha: .10), const Color(0xE6081A12)],
+                colors: [Colors.black.withValues(alpha: .28), const Color(0xF0081A12)],
                 stops: const [0.12, 1],
               ),
             )),
