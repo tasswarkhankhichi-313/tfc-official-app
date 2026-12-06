@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import '../data/tfc_local_store.dart';
 import '../models/tfc_models.dart';
@@ -23,7 +24,7 @@ class _TfcPlayerDirectoryScreenState extends State<TfcPlayerDirectoryScreen>{
   Future<void> _load()async{
     final values=await Future.wait([_store.players(),_store.clubs()]);
     if(!mounted)return;
-    setState(()=>{_players=values[0] as List<TfcPlayer>,_clubs=values[1] as List<TfcClub>,_loading=false});
+    setState((){_players=values[0] as List<TfcPlayer>;_clubs=values[1] as List<TfcClub>;_loading=false;});
   }
   String _club(String? id){
     if(id==null)return tr('No club assigned','کلب مقرر نہیں');
@@ -65,7 +66,7 @@ class _TfcPlayerDirectoryScreenState extends State<TfcPlayerDirectoryScreen>{
           padding:const EdgeInsets.all(12),itemCount:_visible.length,itemBuilder:(ctx,i){
             final p=_visible[i];
             return Card(color:const Color(0xFF10271D),margin:const EdgeInsets.only(bottom:9),child:ListTile(
-              leading:CircleAvatar(backgroundColor:const Color(0xFF174D35),backgroundImage:p.photoPath!=null?Image.asset(p.photoPath!,errorBuilder:(_,__,___)=>const SizedBox()).image:null,child:p.photoPath==null?const Icon(Icons.person,color:Color(0xFFD7B45A)):null),
+              leading:CircleAvatar(backgroundColor:const Color(0xFF174D35),backgroundImage:p.photoPath!=null?FileImage(File(p.photoPath!)):null,child:p.photoPath==null?const Icon(Icons.person,color:Color(0xFFD7B45A)):null),
               title:Text(p.fullName,style:const TextStyle(fontWeight:FontWeight.w800)),
               subtitle:Text('${_club(p.clubId)}\n${_position(p.position)} • ${_status(p.status)}',style:const TextStyle(color:Colors.white70,fontSize:11),maxLines:2),
               isThreeLine:true,
