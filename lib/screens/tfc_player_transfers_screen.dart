@@ -38,8 +38,14 @@ class _TfcPlayerTransfersScreenState extends State<TfcPlayerTransfersScreen> {
     });
   }
 
-  String _clubName(String id) => _clubs.where((c) => c.id == id).map((c) => c.name).firstOrNull ?? id;
-  String _playerName(String id) => _players.where((p) => p.id == id).map((p) => p.fullName).firstOrNull ?? id;
+  String _clubName(String id) {
+    for (final club in _clubs) { if (club.id == id) return club.name; }
+    return id;
+  }
+  String _playerName(String id) {
+    for (final player in _players) { if (player.id == id) return player.fullName; }
+    return id;
+  }
 
   Future<void> _newRequest() async {
     final eligible = _players.where((p) => p.clubId != null && p.clubId!.isNotEmpty).toList();
