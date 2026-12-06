@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'models/tfc_models.dart';
 import 'data/tfc_local_store.dart';
 import 'data/tfc_rules_2026.dart';
+import 'screens/tfc_annual_tournament_archive_screen.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -441,6 +442,7 @@ THE PRIDE.''','''کھیل۔
       _service(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), () => _notice(tr('Media Gallery','میڈیا گیلری'))),
       _service(Icons.contact_support_rounded, tr('Contact TFC','ٹی ایف سی سے رابطہ'), () => _notice(tr('Contact TFC','ٹی ایف سی سے رابطہ'))),
       _service(Icons.gavel_rounded, tr('Rules & Regulations 2026','قواعد و ضوابط 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
+      _service(Icons.emoji_events_rounded, tr('Annual Tournament Archive','سالانہ ٹورنامنٹ ریکارڈ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualTournamentArchiveScreen(urdu: widget.urdu)))),
       const SizedBox(height: 25),
     ])),
   ]);
