@@ -7,6 +7,7 @@ import 'screens/tfc_annual_tournament_archive_screen.dart';
 import 'screens/tfc_season_standings_screen.dart';
 import 'screens/tfc_annual_overview_screen.dart';
 import 'screens/tfc_tournaments_screen.dart';
+import 'screens/tfc_match_centre_screen.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -268,7 +269,7 @@ class _TfcShellState extends State<TfcShell> {
     final page = switch (selected) {
       0 => _dashboard(),
       1 => _simplePage(Icons.newspaper_rounded, tr('Official News', 'سرکاری خبریں'), tr('Committee announcements and verified updates will be published here.', 'کمیٹی کے اعلانات اور تصدیق شدہ اپڈیٹس یہاں شائع ہوں گی۔')),
-      2 => _simplePage(Icons.sports_soccer_rounded, tr('Fixtures & Results', 'میچ شیڈول اور نتائج'), tr('Upcoming fixtures, match results and league tables.', 'آنے والے میچز، نتائج اور لیگ ٹیبل۔')),
+      2 => TfcMatchCentreScreen(urdu: widget.urdu),
       3 => ClubDirectoryScreen(urdu: widget.urdu),
       _ => _morePage(),
     };
