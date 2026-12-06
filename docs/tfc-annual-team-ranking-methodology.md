@@ -35,8 +35,7 @@ Rank clubs by total match points first. If clubs are tied, apply these tie-break
 2. More goals scored
 3. More tournament titles in the year
 4. More runner-up finishes
-5. Head-to-head result, where comparable
-6. Committee-confirmed final decision
+5. If all listed sporting criteria remain equal, clubs share a provisional rank; the TFC Committee confirms the final order before publication
 
 ## Tournament-stage bonus points
 
