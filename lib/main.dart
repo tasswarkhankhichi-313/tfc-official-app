@@ -609,22 +609,62 @@ class _TfcShellState extends State<TfcShell> {
 
   Widget _morePage() => CustomScrollView(slivers: [
     SliverToBoxAdapter(child: _topBar()),
-    SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.all(20), child: _sectionTitle(tr('TFC SERVICES','ٹی ایف سی سروسز'), tr('Official committee platform','کمیٹی کا آفیشل پلیٹ فارم')))),
-    SliverList(delegate: SliverChildListDelegate([
-      _service(Icons.admin_panel_settings_rounded, tr('Committee & Staff','کمیٹی اور اسٹاف'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcLocalAdminReviewScreen(urdu: widget.urdu)))),
-
-      _service(Icons.sports_rounded, tr('Referee Centre','ریفری سینٹر'), () => _openOfficialsAwards(0)),
-      _service(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), () => _openOfficialsAwards(1)),
-      _service(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerTransfersScreen(urdu: widget.urdu)))),
-      
-      _service(Icons.contact_support_rounded, tr('Contact TFC','ٹی ایف سی سے رابطہ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcContactScreen(urdu: widget.urdu)))),
-      _service(Icons.gavel_rounded, tr('Rules & Regulations 2026','قواعد و ضوابط 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
-      _service(Icons.emoji_events_rounded, tr('Annual Tournament Archive','سالانہ ٹورنامنٹ ریکارڈ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualTournamentArchiveScreen(urdu: widget.urdu)))),
-      _service(Icons.leaderboard_rounded, tr('Season Team Rankings','سالانہ ٹیم رینکنگ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcSeasonStandingsScreen(urdu: widget.urdu)))),
-      _service(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcMediaGalleryScreen(urdu: widget.urdu)))),
-      const SizedBox(height: 25),
-    ])),
+    SliverToBoxAdapter(child: Padding(
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
+      child: _sectionTitle(tr('TFC SERVICES','ٹی ایف سی سروسز'), tr('Everything TFC, in one place','ٹی ایف سی کی تمام سروسز ایک جگہ')),
+    )),
+    SliverPadding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      sliver: SliverGrid.count(
+        crossAxisCount: 3,
+        crossAxisSpacing: 9,
+        mainAxisSpacing: 9,
+        childAspectRatio: .88,
+        children: [
+          _serviceCard(Icons.admin_panel_settings_rounded, tr('Committee & Staff','کمیٹی اور اسٹاف'), 'assets/images/tfc_card_clubs.svg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcLocalAdminReviewScreen(urdu: widget.urdu)))),
+          _serviceCard(Icons.sports_rounded, tr('Referee Centre','ریفری سینٹر'), 'assets/images/tfc_card_live_scores.svg', () => _openOfficialsAwards(0)),
+          _serviceCard(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), 'assets/images/tfc_card_tournaments.svg', () => _openOfficialsAwards(1)),
+          _serviceCard(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), 'assets/images/tfc_card_players.svg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerTransfersScreen(urdu: widget.urdu)))),
+          _serviceCard(Icons.contact_support_rounded, tr('Contact TFC','ٹی ایف سی سے رابطہ'), 'assets/images/tfc_card_clubs.svg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcContactScreen(urdu: widget.urdu)))),
+          _serviceCard(Icons.gavel_rounded, tr('Rules & Regulations 2026','قواعد و ضوابط 2026'), 'assets/images/tfc_card_club_registration.svg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
+          _serviceCard(Icons.emoji_events_rounded, tr('Annual Tournament Archive','سالانہ ٹورنامنٹ ریکارڈ'), 'assets/images/tfc_card_tournaments.svg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualTournamentArchiveScreen(urdu: widget.urdu)))),
+          _serviceCard(Icons.leaderboard_rounded, tr('Season Team Rankings','سالانہ ٹیم رینکنگ'), 'assets/images/tfc_card_annual_overview.svg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcSeasonStandingsScreen(urdu: widget.urdu)))),
+          _serviceCard(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), 'assets/images/tfc_card_live_scores.svg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcMediaGalleryScreen(urdu: widget.urdu)))),
+        ],
+      ),
+    ),
   ]);
+
+  Widget _serviceCard(IconData icon, String title, String imagePath, VoidCallback tap) => Material(
+    color: const Color(0xFF0B2A1E),
+    borderRadius: BorderRadius.circular(17),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: tap,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(17),
+          border: Border.all(color: gold, width: 1.15),
+        ),
+        child: Stack(children: [
+          Positioned.fill(child: SvgPicture.asset(imagePath, fit: BoxFit.cover)),
+          Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
+            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+              colors: [Colors.black.withValues(alpha: .04), Colors.black.withValues(alpha: .72)]),
+          ))),
+          Positioned(left: 9, top: 9, child: Container(
+            width: 34, height: 34,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xCC08271B), border: Border.all(color: gold)),
+            child: Icon(icon, color: paleGold, size: 18),
+          )),
+          Positioned(left: 9, right: 7, bottom: 9, child: Text(title,
+            maxLines: 3, overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 11, height: 1.08))),
+        ]),
+      ),
+    ),
+  );
+
   Widget _service(IconData icon, String title, VoidCallback tap) => Padding(padding: const EdgeInsets.fromLTRB(18, 5, 18, 7), child: Material(color: const Color(0xFF10271D), borderRadius: BorderRadius.circular(17), child: ListTile(onTap: tap, leading: Icon(icon, color: paleGold), title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)), trailing: const Icon(Icons.chevron_right_rounded, color: gold))));
   Widget _crest(double size) => Container(
     width: size,
