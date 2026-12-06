@@ -6,6 +6,7 @@ import 'data/tfc_rules_2026.dart';
 import 'screens/tfc_annual_tournament_archive_screen.dart';
 import 'screens/tfc_season_standings_screen.dart';
 import 'screens/tfc_annual_overview_screen.dart';
+import 'screens/tfc_tournaments_screen.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -302,7 +303,7 @@ class _TfcShellState extends State<TfcShell> {
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: _matchCard())),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('EXPLORE THE COMMITTEE','کمیٹی کی معلومات'), tr('Everything TFC, in one place','ٹی ایف سی کی تمام معلومات ایک جگہ')))),
       SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 18), sliver: SliverGrid.count(crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.42, children: [
-        _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => setState(() => selected = 2)),
+        _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen()))),
         _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), () => setState(() => selected = 2)),
         _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3)),
         _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت'), () => _openPlayerRegistration()),
