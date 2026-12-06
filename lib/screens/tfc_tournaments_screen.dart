@@ -32,7 +32,7 @@ class _TfcTournamentsScreenState extends State<TfcTournamentsScreen> {
 
   Future<void> _createTournament() async {
     final name = TextEditingController();
-    final season = TextEditingController(DateTime.now().year.toString());
+    final season = TextEditingController(text: DateTime.now().year.toString());
     final teams = TextEditingController();
     var format = TfcTournamentFormat.league;
     var groupCount = 2;
