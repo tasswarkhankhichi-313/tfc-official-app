@@ -806,7 +806,7 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
   }
 }
 
-\n
+
 /// Offline club directory and club services overview. It displays locally
 /// saved drafts; only server-approved records can become official later.
 class ClubDirectoryScreen extends StatefulWidget {
