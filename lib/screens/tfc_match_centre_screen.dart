@@ -94,6 +94,7 @@ class _TfcMatchCentreScreenState extends State<TfcMatchCentreScreen> {
     if (result == null) return;
     final updated = _matches.map((m) => m.id == match.id ? result : m).toList();
     await _store.saveMatches(updated);
+    await _syncSeasonStanding(result);
     if (!mounted) return;
     setState(() => _matches = updated);
   }
