@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'models/tfc_models.dart';
 import 'data/tfc_local_store.dart';
+import 'data/tfc_rules_2026.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -435,6 +436,7 @@ class _TfcShellState extends State<TfcShell> {
       _service(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), () => _notice(tr('Player Transfers','پلیئر ٹرانسفر'))),
       _service(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), () => _notice(tr('Media Gallery','میڈیا گیلری'))),
       _service(Icons.contact_support_rounded, tr('Contact TFC','ٹی ایف سی سے رابطہ'), () => _notice(tr('Contact TFC','ٹی ایف سی سے رابطہ'))),
+      _service(Icons.gavel_rounded, tr('Rules & Regulations 2026','قواعد و ضوابط 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
       const SizedBox(height: 25),
     ])),
   ]);
@@ -894,3 +896,118 @@ class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
   );
 }
 
+
+
+/// Official TFC 2026 regulations. Text is displayed exactly as supplied.
+class TfcRules2026Screen extends StatefulWidget {
+  const TfcRules2026Screen({super.key, required this.urdu});
+  final bool urdu;
+  @override
+  State<TfcRules2026Screen> createState() => _TfcRules2026ScreenState();
+}
+
+class _TfcRules2026ScreenState extends State<TfcRules2026Screen> {
+  final TextEditingController _search = TextEditingController();
+  String get _query => _search.text.trim();
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final filtered = <int>[
+      for (var i = 0; i < tfcRules2026.length; i++)
+        if (_query.isEmpty || tfcRules2026[i].contains(_query)) i,
+    ];
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: forest,
+          title: const Text('TFC کے قوانین 2026'),
+        ),
+        body: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+              padding: const EdgeInsets.all(15),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: [Color(0xFF174D35), Color(0xFF0B281C)]),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: gold.withValues(alpha: .55)),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('تاندلیانوالہ فٹبال کمیٹی (TFC)', style: TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 16)),
+                  SizedBox(height: 5),
+                  Text('قواعد و ضوابط 2026', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 20)),
+                  SizedBox(height: 5),
+                  Text('کل 57 قوانین', style: TextStyle(color: muted, fontSize: 11)),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+              child: TextField(
+                controller: _search,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  hintText: 'قانون تلاش کریں...',
+                  prefixIcon: const Icon(Icons.search_rounded, color: gold),
+                  filled: true,
+                  fillColor: const Color(0xFF10271D),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                ),
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                itemCount: filtered.length,
+                itemBuilder: (context, index) {
+                  final ruleNumber = filtered[index];
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 9),
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF10271D),
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(color: gold.withValues(alpha: .18)),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 34,
+                          height: 34,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: gold.withValues(alpha: .15),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text('${ruleNumber + 1}', style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900)),
+                        ),
+                        const SizedBox(width: 11),
+                        Expanded(
+                          child: SelectableText(
+                            tfcRules2026[ruleNumber],
+                            textAlign: TextAlign.justify,
+                            style: const TextStyle(color: Colors.white, height: 1.65, fontSize: 13),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
