@@ -326,6 +326,7 @@ class _TfcShellState extends State<TfcShell> {
             _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Stats & reports','اعداد و شمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
             _actionCard(Icons.military_tech_rounded, tr('Officials & Honours','آفیشلز اور اعزازات'), tr('Referees, coaches & legends','ریفریز، کوچز اور لیجنڈز'), () => _openOfficialsAwards(0)),
             _actionCard(Icons.gavel_rounded, tr('Rules & Regulations','قواعد و ضوابط'), tr('TFC Rules 2026','TFC قوانین 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
+            _actionCard(Icons.people_alt_rounded, tr('Player Directory','کھلاڑیوں کی ڈائریکٹری'), tr('Search registered players','رجسٹرڈ کھلاڑی تلاش کریں'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerDirectoryScreen(urdu: widget.urdu)))),
 
           ],
         ),
@@ -475,7 +476,7 @@ THE PRIDE.''','''کھیل۔
     SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.all(20), child: _sectionTitle(tr('TFC SERVICES','ٹی ایف سی سروسز'), tr('Official committee platform','کمیٹی کا آفیشل پلیٹ فارم')))),
     SliverList(delegate: SliverChildListDelegate([
       _service(Icons.admin_panel_settings_rounded, tr('Committee & Staff','کمیٹی اور اسٹاف'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcLocalAdminReviewScreen(urdu: widget.urdu)))),
-       _service(Icons.people_alt_rounded, tr('Player Directory','کھلاڑیوں کی ڈائریکٹری'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerDirectoryScreen(urdu: widget.urdu)))),
+
       _service(Icons.sports_rounded, tr('Referee Centre','ریفری سینٹر'), () => _openOfficialsAwards(0)),
       _service(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), () => _openOfficialsAwards(1)),
       _service(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerTransfersScreen(urdu: widget.urdu)))),
