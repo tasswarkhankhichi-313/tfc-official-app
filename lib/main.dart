@@ -484,7 +484,7 @@ class _TfcShellState extends State<TfcShell> {
     ),
     child: Stack(children: [
       Positioned.fill(child: Image.asset('assets/images/tfc_hero_photo.jpg', fit: BoxFit.cover)),
-      Positioned.fill(child: ColoredBox(color: Colors.black.withValues(alpha: .38))),
+      Positioned.fill(child: ColoredBox(color: Colors.black.withValues(alpha: .55))),
       Positioned(right: 13, top: 18, child: Container(
         width: 92, height: 92, padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xDD061D14), border: Border.all(color: gold, width: 3)),
@@ -498,7 +498,7 @@ class _TfcShellState extends State<TfcShell> {
             child: Text(tr('OFFICIAL DIGITAL PLATFORM','آفیشل ڈیجیٹل پلیٹ فارم'), style: const TextStyle(color: paleGold, fontSize: 8, fontWeight: FontWeight.w900, letterSpacing: .5))),
           const SizedBox(height: 11),
           Text(tr('THE GAME.\nTHE COMMUNITY.\nTHE PRIDE.','کھیل۔\\nکمیونٹی۔\\nہماری پہچان۔'),
-            style: const TextStyle(color: Colors.white, fontSize: 22, height: 1.08, fontWeight: FontWeight.w900, letterSpacing: .1, shadows: [Shadow(color: Colors.black87, blurRadius: 8)])),
+            style: const TextStyle(color: paleGold, fontSize: 22, height: 1.08, fontWeight: FontWeight.w900, letterSpacing: .1, shadows: [Shadow(color: Colors.black87, blurRadius: 8)])),
           const SizedBox(height: 7),
           Text(tr('Welcome to TFC','ٹی ایف سی میں خوش آمدید'), style: const TextStyle(color: paleGold, fontSize: 11, fontWeight: FontWeight.w700, shadows: [Shadow(color: Colors.black, blurRadius: 5)])),
           const SizedBox(height: 9),
@@ -523,7 +523,7 @@ class _TfcShellState extends State<TfcShell> {
     ),
     child: Stack(children: [
       Positioned.fill(child: Image.asset('assets/images/tfc_matchday_photo.jpg', fit: BoxFit.cover)),
-      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: Colors.black.withValues(alpha: .46)))),
+      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: Colors.black.withValues(alpha: .60)))),
       Column(children: [
         Row(children: [
           const Icon(Icons.calendar_month_rounded, color: gold, size: 19), const SizedBox(width: 7),
@@ -541,7 +541,7 @@ class _TfcShellState extends State<TfcShell> {
         const Divider(color: Color(0x55FFFFFF), height: 12),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           const Icon(Icons.info_outline_rounded, size: 14, color: Colors.white70), const SizedBox(width: 7),
-          Flexible(child: Text(tr('Fixtures will appear when published by TFC','ٹی ایف سی کی جانب سے شیڈول جاری ہونے پر یہاں دکھایا جائے گا'), textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700))),
+          Flexible(child: Text(tr('Fixtures will appear when published by TFC','ٹی ایف سی کی جانب سے شیڈول جاری ہونے پر یہاں دکھایا جائے گا'), textAlign: TextAlign.center, style: const TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.w800))),
         ]),
       ]),
     ]),
@@ -549,7 +549,7 @@ class _TfcShellState extends State<TfcShell> {
 
   Widget _teamBadge(String name, IconData icon) => Column(children: [
     Container(width: 62, height: 62, decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF0A4A31), border: Border.all(color: gold, width: 1.6), boxShadow: [BoxShadow(color: gold.withValues(alpha: .15), blurRadius: 10)]), child: Icon(icon, color: paleGold, size: 31)),
-    const SizedBox(height: 4), Text(name, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w900)),
+    const SizedBox(height: 4), Text(name, style: const TextStyle(color: paleGold, fontSize: 11, fontWeight: FontWeight.w900)),
   ]);
 
   Widget _sectionTitle(String title, String subtitle) => Row(children: [
@@ -580,9 +580,9 @@ class _TfcShellState extends State<TfcShell> {
             child: Icon(icon, color: paleGold, size: 22)),
           const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            Text(title, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900)),
+            Text(title, style: const TextStyle(color: paleGold, fontSize: 13, fontWeight: FontWeight.w900)),
             const SizedBox(height: 3),
-            Text(subtitle, style: const TextStyle(color: Color(0xFFCAD6CE), fontSize: 10, fontWeight: FontWeight.w600)),
+            Text(subtitle, style: const TextStyle(color: paleGold, fontSize: 10, fontWeight: FontWeight.w700)),
           ])),
           const Icon(Icons.arrow_forward_ios_rounded, color: gold, size: 15),
         ]),
@@ -605,15 +605,8 @@ class _TfcShellState extends State<TfcShell> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Opacity(opacity: .48, child: Image.asset(imagePath, fit: BoxFit.cover)),
-            DecoratedBox(decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Colors.black.withValues(alpha: .28), const Color(0xF0081A12)],
-                stops: const [0.12, 1],
-              ),
-            )),
+            Image.asset(imagePath, fit: BoxFit.cover),
+            const DecoratedBox(decoration: BoxDecoration(color: Color(0xB3000000))),
             Positioned(
               left: 10,
               top: 10,
@@ -637,10 +630,10 @@ class _TfcShellState extends State<TfcShell> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(title, maxLines: 2, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13, height: 1.08, shadows: [Shadow(color: Colors.black, blurRadius: 5)])),
+                    style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 13, height: 1.08, shadows: [Shadow(color: Colors.black, blurRadius: 5)])),
                   const SizedBox(height: 4),
                   Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Color(0xFFF0F3EF), fontSize: 10, fontWeight: FontWeight.w600, height: 1.05, shadows: [Shadow(color: Colors.black, blurRadius: 4)])),
+                    style: const TextStyle(color: paleGold, fontSize: 10, fontWeight: FontWeight.w700, height: 1.05, shadows: [Shadow(color: Colors.black, blurRadius: 4)])),
                 ],
               ),
             ),
