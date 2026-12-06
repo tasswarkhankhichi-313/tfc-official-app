@@ -304,142 +304,188 @@ class _TfcShellState extends State<TfcShell> {
   NavigationDestination _nav(IconData icon, String label) => NavigationDestination(icon: Icon(icon), selectedIcon: Icon(icon, color: paleGold), label: label);
 
   Widget _dashboard() => CustomScrollView(
+    physics: const BouncingScrollPhysics(),
     slivers: [
       SliverToBoxAdapter(child: _topBar()),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(18, 12, 18, 0), child: _hero())),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('MATCHDAY CENTRE','میچ ڈے سینٹر'), tr('The home of TFC football','ٹی ایف سی فٹبال کا مرکز')))),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: _matchCard())),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('EXPLORE THE COMMITTEE','کمیٹی کی معلومات'), tr('Everything TFC, in one place','ٹی ایف سی کی تمام معلومات ایک جگہ')))),
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: _hero())),
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(18, 15, 18, 9), child: _sectionTitle(tr('MATCHDAY CENTRE','میچ ڈے سینٹر'), tr('The home of TFC football','ٹی ایف سی فٹبال کا مرکز')))),
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _matchCard())),
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(18, 14, 18, 9), child: _sectionTitle(tr('EXPLORE THE COMMITTEE','کمیٹی کی معلومات'), tr('Everything TFC, in one place','ٹی ایف سی کی تمام معلومات ایک جگہ')))),
       SliverPadding(
-        padding: const EdgeInsets.symmetric(horizontal: 18),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
         sliver: SliverGrid.count(
           crossAxisCount: 3,
           mainAxisSpacing: 9,
           crossAxisSpacing: 9,
-          childAspectRatio: .78,
+          childAspectRatio: 1.02,
           children: [
-            _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen()))),
-            _actionCard(Icons.scoreboard_rounded, tr('Live Scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), () => setState(() => selected = 2)),
-            _actionCard(Icons.groups_rounded, tr('Our Clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3)),
-            _actionCard(Icons.people_alt_rounded, tr('Players','کھلاڑی'), tr('Registration & directory','رجسٹریشن اور ڈائریکٹری'), () => _openPlayerHub()),
-            _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register club','کلب رجسٹر کریں'), () => _openClubRegistration()),
-            _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Stats & reports','اعداد و شمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
-            _actionCard(Icons.military_tech_rounded, tr('Officials & Honours','آفیشلز اور اعزازات'), tr('Referees, coaches & legends','ریفریز، کوچز اور لیجنڈز'), () => _openOfficialsAwards(0)),
-            _actionCard(Icons.gavel_rounded, tr('Rules & Regulations','قواعد و ضوابط'), tr('TFC Rules 2026','TFC قوانین 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
-                        _actionCard(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), tr('Match photos & videos','میچز کی تصاویر اور ویڈیوز'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcMediaGalleryScreen(urdu: widget.urdu)))),
-
+            _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen())), 0),
+            _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), () => setState(() => selected = 2), 1),
+            _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3), 2),
+            _actionCard(Icons.people_alt_rounded, tr('Players','کھلاڑی'), tr('Registration & directory','رجسٹریشن اور ڈائریکٹری'), () => _openPlayerHub(), 3),
+            _actionCard(Icons.add_business_rounded, tr('Club registration','کلب رجسٹریشن'), tr('Register your club','اپنا کلب رجسٹر کریں'), () => _openClubRegistration(), 4),
+            _actionCard(Icons.analytics_rounded, tr('Annual overview','سالانہ جائزہ'), tr('Season stats & reports','سیزن کے اعدادوشمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)), 5),
           ],
         ),
       ),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 13), child: _sectionTitle(tr('OFFICIAL DESK','آفیشل ڈیسک'), tr('News, notices & announcements','خبریں، نوٹس اور اعلانات')))),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: _newsCard())),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(18, 14, 18, 28), child: _internationalCard())),
-      SliverToBoxAdapter(child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 10, 18, 24),
-        child: Column(children: [
-          const Text('TANDLIANWALA FOOTBALL COMMITTEE', style: TextStyle(color: paleGold, fontWeight: FontWeight.w800, fontSize: 10, letterSpacing: 1.1)),
-          const SizedBox(height: 10),
-          Image.asset('assets/images/Zarar_Digital_Art_Logo.png', width: 76, height: 42, fit: BoxFit.contain),
-          const SizedBox(height: 4),
-          const Text('ZARAR DIGITAL ART', style: TextStyle(color: paleGold, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
-        ]),
-      )),
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(18, 0, 18, 22), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        const Text('TANDLIANWALA FOOTBALL COMMITTEE', style: TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.w800, letterSpacing: 1)),
+        const SizedBox(width: 8), const Icon(Icons.shield_rounded, color: gold, size: 13),
+      ]))),
     ],
   );
 
   Widget _topBar() => Container(
-    padding: const EdgeInsets.fromLTRB(20, 52, 20, 16),
-    decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF123F2C), Color(0xFF071B13)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+    padding: const EdgeInsets.fromLTRB(17, 45, 17, 9),
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(colors: [Color(0xFF063B29), Color(0xFF031C14)], begin: Alignment.topCenter, end: Alignment.bottomCenter),
+      border: Border(bottom: BorderSide(color: gold, width: 1)),
+    ),
     child: Row(children: [
       _crest(48),
-      const SizedBox(width: 12),
+      const SizedBox(width: 10),
       const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('TFC', style: TextStyle(fontSize: 21, letterSpacing: 3.5, fontWeight: FontWeight.w900, color: Colors.white)),
-        Text('OFFICIAL • TANDLIANWALA', style: TextStyle(fontSize: 9, letterSpacing: 1.15, color: paleGold, fontWeight: FontWeight.w700)),
+        Text('TFC', style: TextStyle(fontSize: 22, letterSpacing: 3.5, fontWeight: FontWeight.w900, color: Colors.white)),
+        Text('OFFICIAL • TANDLIANWALA', style: TextStyle(fontSize: 9, letterSpacing: 1.05, color: paleGold, fontWeight: FontWeight.w700)),
       ])),
-      IconButton(onPressed: widget.onLanguage, style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: .07), side: const BorderSide(color: Color(0x66D7B45A))), icon: const Icon(Icons.translate_rounded, color: paleGold)),
-      IconButton(onPressed: () => _notice(tr('Notifications','اطلاعات')), style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: .07)), icon: const Icon(Icons.notifications_none_rounded, color: Colors.white)),
+      _roundHeaderButton(Icons.translate_rounded, widget.onLanguage),
+      const SizedBox(width: 8),
+      _roundHeaderButton(Icons.notifications_none_rounded, () => _notice(tr('Notifications','اطلاعات'))),
     ]),
   );
 
+  Widget _roundHeaderButton(IconData icon, VoidCallback action) => SizedBox(
+    width: 43, height: 43,
+    child: IconButton(onPressed: action, style: IconButton.styleFrom(
+      foregroundColor: paleGold, backgroundColor: const Color(0xFF0C3828),
+      side: const BorderSide(color: gold, width: 1.2), padding: EdgeInsets.zero,
+    ), icon: Icon(icon, size: 22)),
+  );
+
   Widget _hero() => Container(
-    height: 250,
+    height: 222,
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(28),
-      gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF176342), Color(0xFF0B3525), Color(0xFF061A12)]),
-      border: Border.all(color: gold.withValues(alpha: .72)),
-      boxShadow: [BoxShadow(color: emerald.withValues(alpha: .23), blurRadius: 28, offset: const Offset(0, 12))],
+      borderRadius: BorderRadius.circular(25),
+      border: Border.all(color: gold, width: 1.4),
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft, end: Alignment.bottomRight,
+        colors: [Color(0xFF28664A), Color(0xFF0A3828), Color(0xFF041A12)],
+      ),
+      boxShadow: [BoxShadow(color: emerald.withValues(alpha: .25), blurRadius: 18, offset: const Offset(0, 7))],
     ),
     child: Stack(children: [
-      Positioned(right: -30, top: -46, child: Icon(Icons.sports_soccer_rounded, size: 210, color: Colors.white.withValues(alpha: .055))),
-      Positioned(right: 115, bottom: -28, child: Transform.rotate(angle: -.22, child: Icon(Icons.directions_run_rounded, size: 190, color: paleGold.withValues(alpha: .075)))),
-      Positioned(left: 170, top: -18, child: Icon(Icons.groups_rounded, size: 150, color: Colors.white.withValues(alpha: .035))),
-      Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(center: const Alignment(0.72, 0.2), radius: .9, colors: [Color(0x443DBB82), Colors.transparent, Color(0x22000000)]))))),
-      Positioned(left: -38, bottom: -85, child: Container(width: 210, height: 210, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: gold.withValues(alpha: .12), width: 22)))),
-      Padding(padding: const EdgeInsets.fromLTRB(22, 18, 22, 18), child: Row(children: [
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-          Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6), decoration: BoxDecoration(color: gold.withValues(alpha: .15), borderRadius: BorderRadius.circular(30), border: Border.all(color: gold.withValues(alpha: .55))), child: Text(tr('OFFICIAL DIGITAL PLATFORM','آفیشل ڈیجیٹل پلیٹ فارم'), style: const TextStyle(color: paleGold, fontSize: 8, fontWeight: FontWeight.w900, letterSpacing: .8))),
-          const SizedBox(height: 15),
-          Text(tr('''THE GAME.
-THE COMMUNITY.
-THE PRIDE.''','''کھیل۔
-کمیونٹی۔
-ہماری پہچان۔'''), style: const TextStyle(fontSize: 23, height: 1.14, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: .2)),
-          const SizedBox(height: 10),
-          Text(tr('Welcome to TFC','ٹی ایف سی میں خوش آمدید'), style: const TextStyle(color: paleGold, fontSize: 12, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 13),
-          OutlinedButton(onPressed: () => setState(() => selected = 2), style: OutlinedButton.styleFrom(foregroundColor: paleGold, side: const BorderSide(color: gold), padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7), minimumSize: Size.zero), child: Text(tr('Explore TFC  →','ٹی ایف سی دیکھیں  ←'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800))),
-        ])),
-        const SizedBox(width: 8),
-        SizedBox(width: 112, child: _crest(112)),
-      ])),
+      Positioned.fill(child: CustomPaint(painter: _StadiumPainter())),
+      Positioned(right: 18, bottom: -18, child: Transform.rotate(
+        angle: -.18,
+        child: Icon(Icons.sports_soccer_rounded, size: 130, color: Colors.white.withValues(alpha: .15)),
+      )),
+      Positioned(right: 94, top: 18, child: Icon(Icons.directions_run_rounded, size: 150, color: paleGold.withValues(alpha: .15))),
+      Positioned(right: 13, top: 18, child: Container(
+        width: 92, height: 92, padding: const EdgeInsets.all(5),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xDD061D14), border: Border.all(color: gold, width: 3)),
+        child: _crest(82),
+      )),
+      Padding(padding: const EdgeInsets.fromLTRB(18, 15, 112, 13), child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            decoration: BoxDecoration(color: const Color(0x553E9B69), borderRadius: BorderRadius.circular(20), border: Border.all(color: gold)),
+            child: Text(tr('OFFICIAL DIGITAL PLATFORM','آفیشل ڈیجیٹل پلیٹ فارم'), style: const TextStyle(color: paleGold, fontSize: 8, fontWeight: FontWeight.w900, letterSpacing: .5))),
+          const SizedBox(height: 11),
+          Text(tr('THE GAME.\nTHE COMMUNITY.\nTHE PRIDE.','کھیل۔\nکمیونٹی۔\nہماری پہچان۔'),
+            style: const TextStyle(color: Colors.white, fontSize: 22, height: 1.08, fontWeight: FontWeight.w900, letterSpacing: .1)),
+          const SizedBox(height: 7),
+          Text(tr('Welcome to TFC','ٹی ایف سی میں خوش آمدید'), style: const TextStyle(color: paleGold, fontSize: 11, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 9),
+          OutlinedButton(
+            onPressed: () => setState(() => selected = 2),
+            style: OutlinedButton.styleFrom(foregroundColor: paleGold, side: const BorderSide(color: gold), padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), minimumSize: Size.zero),
+            child: Text(tr('Explore TFC   →','ٹی ایف سی دیکھیں   ←'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800)),
+          ),
+        ],
+      )),
+      Positioned(left: 0, right: 0, bottom: 0, height: 5, child: Container(decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF98721D), gold, Color(0xFFFFE9A8)])))),
     ]),
   );
 
   Widget _matchCard() => Container(
-    padding: const EdgeInsets.all(17),
-    decoration: BoxDecoration(color: const Color(0xFF10271D), borderRadius: BorderRadius.circular(22), border: Border.all(color: Colors.white.withValues(alpha: .09))),
-    child: Column(children: [
-      Row(children: [const Icon(Icons.calendar_month_rounded, color: gold, size: 17), const SizedBox(width: 7), Text(tr('UPCOMING FIXTURE','آنے والا میچ'), style: const TextStyle(color: paleGold, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1)), const Spacer(), Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4), decoration: BoxDecoration(color: gold.withValues(alpha: .12), borderRadius: BorderRadius.circular(20)), child: Text(tr('TFC','ٹی ایف سی'), style: const TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.bold)))]),
-      const SizedBox(height: 18),
-      Row(children: [
-        Expanded(child: _teamBadge('TFC', Icons.shield_rounded)),
-        const Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: Text('VS', style: TextStyle(color: gold, fontSize: 18, fontWeight: FontWeight.w900, letterSpacing: 2))),
-        Expanded(child: _teamBadge('OPPONENT', Icons.sports_soccer_rounded)),
+    height: 170,
+    padding: const EdgeInsets.fromLTRB(15, 12, 15, 10),
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(23),
+      border: Border.all(color: gold, width: 1.3),
+      gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF092D3A), Color(0xFF0C392A), Color(0xFF092317)]),
+    ),
+    child: Stack(children: [
+      Positioned.fill(child: CustomPaint(painter: _StadiumPainter(night: true))),
+      Column(children: [
+        Row(children: [
+          const Icon(Icons.calendar_month_rounded, color: gold, size: 19), const SizedBox(width: 7),
+          Text(tr('UPCOMING FIXTURE','آنے والا میچ'), style: const TextStyle(color: paleGold, fontSize: 12, fontWeight: FontWeight.w900, letterSpacing: .6)),
+          const Spacer(),
+          Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), decoration: BoxDecoration(color: const Color(0xFF145B35), borderRadius: BorderRadius.circular(20), border: Border.all(color: gold.withValues(alpha: .6))), child: const Text('TFC', style: TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 10))),
+        ]),
+        const Spacer(),
+        Row(children: [
+          Expanded(child: _teamBadge('TFC', Icons.shield_rounded)),
+          const Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: Text('VS', style: TextStyle(color: gold, fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: 2))),
+          Expanded(child: _teamBadge('OPPONENT', Icons.sports_soccer_rounded)),
+        ]),
+        const Spacer(),
+        const Divider(color: Color(0x55FFFFFF), height: 12),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const Icon(Icons.info_outline_rounded, size: 14, color: Colors.white70), const SizedBox(width: 7),
+          Flexible(child: Text(tr('Fixtures will appear when published by TFC','ٹی ایف سی کی جانب سے شیڈول جاری ہونے پر یہاں دکھایا جائے گا'), textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 9))),
+        ]),
       ]),
-      const SizedBox(height: 16),
-      const Divider(color: Color(0x22FFFFFF)),
-      Row(mainAxisAlignment: MainAxisAlignment.center, children: [const Icon(Icons.info_outline_rounded, size: 14, color: muted), const SizedBox(width: 6), Text(tr('Fixtures will appear when published by TFC','ٹی ایف سی کی جانب سے شیڈول جاری ہونے پر یہاں دکھایا جائے گا'), style: const TextStyle(color: muted, fontSize: 9))]),
     ]),
   );
-  Widget _teamBadge(String name, IconData icon) => Column(children: [Container(width: 56, height: 56, decoration: BoxDecoration(shape: BoxShape.circle, color: green, border: Border.all(color: gold.withValues(alpha: .6))), child: Icon(icon, color: paleGold, size: 29)), const SizedBox(height: 8), Text(name, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: .8))]);
 
-  Widget _sectionTitle(String title, String subtitle) => Row(children: [
-    Container(width: 3, height: 34, decoration: BoxDecoration(color: gold, borderRadius: BorderRadius.circular(8))),
-    const SizedBox(width: 10),
-    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontSize: 12, color: paleGold, fontWeight: FontWeight.w900, letterSpacing: 1.05)), const SizedBox(height: 3), Text(subtitle, style: const TextStyle(fontSize: 11, color: muted))])),
-    const Icon(Icons.arrow_forward_rounded, color: gold, size: 17),
+  Widget _teamBadge(String name, IconData icon) => Column(children: [
+    Container(width: 62, height: 62, decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF0A4A31), border: Border.all(color: gold, width: 1.6), boxShadow: [BoxShadow(color: gold.withValues(alpha: .15), blurRadius: 10)]), child: Icon(icon, color: paleGold, size: 31)),
+    const SizedBox(height: 4), Text(name, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w900)),
   ]);
 
-  Widget _actionCard(IconData icon, String title, String subtitle, VoidCallback action) => Material(
-    color: const Color(0xFF102B20),
-    borderRadius: BorderRadius.circular(21),
-    child: InkWell(onTap: action, borderRadius: BorderRadius.circular(21), child: Container(
+  Widget _sectionTitle(String title, String subtitle) => Row(children: [
+    Container(width: 4, height: 36, decoration: BoxDecoration(color: gold, borderRadius: BorderRadius.circular(8))),
+    const SizedBox(width: 9),
+    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(title, style: const TextStyle(fontSize: 15, color: paleGold, fontWeight: FontWeight.w900, letterSpacing: .4)),
+      const SizedBox(height: 2), Text(subtitle, style: const TextStyle(fontSize: 11, color: Color(0xFFCAD6CE))),
+    ])),
+    const Icon(Icons.arrow_forward_rounded, color: gold, size: 21),
+  ]);
+
+  Widget _actionCard(IconData icon, String title, String subtitle, VoidCallback action, int art) => Material(
+    color: const Color(0xFF0B2A1E),
+    borderRadius: BorderRadius.circular(19),
+    child: InkWell(onTap: action, borderRadius: BorderRadius.circular(19), child: Container(
       clipBehavior: Clip.antiAlias,
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(21), border: Border.all(color: gold.withValues(alpha: .26)), gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF15513A), Color(0xFF0D3023), Color(0xFF081D16)])),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(19), border: Border.all(color: gold, width: 1.2),
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
+          colors: switch (art) {
+            0 => const [Color(0xFF28684A), Color(0xFF0B3424)],
+            1 => const [Color(0xFF12445A), Color(0xFF071E2A)],
+            2 => const [Color(0xFF1C6045), Color(0xFF09271D)],
+            3 => const [Color(0xFF376A43), Color(0xFF0B2D20)],
+            4 => const [Color(0xFF174D3C), Color(0xFF09291F)],
+            _ => const [Color(0xFF1A5B43), Color(0xFF071F17)],
+          }),
+      ),
       child: Stack(children: [
-        Positioned(right: -20, top: 8, child: Icon(Icons.sports_soccer_rounded, size: 118, color: Colors.white.withValues(alpha: .045))),
-        Positioned(right: 34, bottom: -30, child: Transform.rotate(angle: -.25, child: Icon(Icons.directions_run_rounded, size: 105, color: paleGold.withValues(alpha: .055)))),
-        Positioned(left: 75, top: -34, child: Container(width: 120, height: 120, decoration: BoxDecoration(shape: BoxShape.circle, gradient: RadialGradient(colors: [Color(0x333CBF83), Colors.transparent])))),
-        Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-        Container(width: 39, height: 39, decoration: BoxDecoration(color: gold.withValues(alpha: .14), borderRadius: BorderRadius.circular(13), border: Border.all(color: gold.withValues(alpha: .35))), child: Icon(icon, color: paleGold, size: 21)),
-        const Spacer(),
-        Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13)),
-        const SizedBox(height: 3),
-        Text(subtitle, style: const TextStyle(color: Color(0xFFB7C9BF), fontSize: 10)),
-      ]),
+        Positioned.fill(child: CustomPaint(painter: _CardArtPainter(art))),
+        Positioned(right: 5, top: 7, child: Icon(icon, size: 49, color: Colors.white.withValues(alpha: .22))),
+        Positioned(left: 10, top: 10, child: Container(width: 37, height: 37,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xAA08271B), border: Border.all(color: gold, width: 1.2)),
+          child: Icon(icon, color: paleGold, size: 20))),
+        Positioned(left: 10, right: 5, bottom: 9, child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12, height: 1.05)),
+          const SizedBox(height: 4),
+          Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFE4EDE6), fontSize: 9, height: 1.05)),
+        ])),
       ]),
     )),
   );
