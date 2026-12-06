@@ -324,9 +324,9 @@ class _TfcShellState extends State<TfcShell> {
             _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑی رجسٹریشن'), tr('Join a club','کلب میں شمولیت'), () => _openPlayerRegistration()),
             _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register club','کلب رجسٹر کریں'), () => _openClubRegistration()),
             _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Stats & reports','اعداد و شمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
-            _actionCard(Icons.sports_rounded, tr('Referees & Coaches','ریفریز اور کوچز'), tr('Officials panel','آفیشلز پینل'), () => _openOfficialsAwards(0)),
+            _actionCard(Icons.military_tech_rounded, tr('Officials & Honours','آفیشلز اور اعزازات'), tr('Referees, coaches & legends','ریفریز، کوچز اور لیجنڈز'), () => _openOfficialsAwards(0)),
             _actionCard(Icons.gavel_rounded, tr('Rules & Regulations','قواعد و ضوابط'), tr('TFC Rules 2026','TFC قوانین 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
-            _actionCard(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), tr('Honours & profiles','اعزازات اور پروفائلز'), () => _openOfficialsAwards(1)),
+
           ],
         ),
       ),
