@@ -1,6 +1,6 @@
 /// Backend-independent TFC domain models.
-/// These models contain only football administration data. Sensitive medical
-/// information is intentionally excluded from public-facing models.
+/// Blood group is optional emergency information. It must never be exposed in
+/// public player profiles or ordinary club directory views.
 enum TfcApprovalStatus { draft, submitted, underReview, moreInfoRequired, approved, rejected, active, suspended }
 
 enum TfcMatchStatus { scheduled, live, halfTime, fullTime, postponed, cancelled }
@@ -18,6 +18,7 @@ class TfcPlayer {
     required this.id,
     required this.fullName,
     this.dateOfBirth,
+    this.bloodGroup,
     this.photoPath,
     this.clubId,
     this.position = TfcPlayerPosition.unknown,
@@ -30,6 +31,7 @@ class TfcPlayer {
   final String id;
   final String fullName;
   final String? dateOfBirth;
+  final String? bloodGroup;
   final String? photoPath;
   final String? clubId;
   final TfcPlayerPosition position;
@@ -41,7 +43,7 @@ class TfcPlayer {
 
   Map<String, Object?> toJson() => {
     'id': id, 'fullName': fullName, 'dateOfBirth': dateOfBirth,
-    'photoPath': photoPath, 'clubId': clubId, 'position': position.name,
+    'bloodGroup': bloodGroup, 'photoPath': photoPath, 'clubId': clubId, 'position': position.name,
     'shirtNumber': shirtNumber, 'registrationNumber': registrationNumber,
     'status': status.name, 'createdAt': createdAt, 'updatedAt': updatedAt,
   };
@@ -49,6 +51,7 @@ class TfcPlayer {
     id: json['id'] as String,
     fullName: json['fullName'] as String,
     dateOfBirth: json['dateOfBirth'] as String?,
+    bloodGroup: json['bloodGroup'] as String?,
     photoPath: json['photoPath'] as String?,
     clubId: json['clubId'] as String?,
     position: TfcPlayerPosition.values.firstWhere((e) => e.name == json['position'], orElse: () => TfcPlayerPosition.unknown),
