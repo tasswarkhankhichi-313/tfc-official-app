@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:video_player/video_player.dart';
 
 class TfcMediaGalleryScreen extends StatefulWidget {
   const TfcMediaGalleryScreen({super.key,required this.urdu});
@@ -136,15 +137,31 @@ class _TfcMediaGalleryScreenState extends State<TfcMediaGalleryScreen>{
   Widget _filterChip(String value,String label)=>ChoiceChip(label:Text(label),selected:_filter==value,onSelected:(_)=>setState(()=>_filter=value),selectedColor:const Color(0xFFD7B45A),backgroundColor:const Color(0xFF10271D),labelStyle:TextStyle(color:_filter==value?const Color(0xFF06130F):Colors.white));
 }
 
-class _TfcMediaViewer extends StatelessWidget{
+class _TfcMediaViewer extends StatefulWidget{
   const _TfcMediaViewer({required this.path,required this.video,required this.onDelete,required this.urdu});
   final String path;final bool video;final VoidCallback onDelete;final bool urdu;
   @override
-  Widget build(BuildContext context)=>Scaffold(
-    backgroundColor:Colors.black,
-    appBar:AppBar(backgroundColor:Colors.black,title:Text(urdu?'میڈیا دیکھیں':'View media'),actions:[IconButton(onPressed:onDelete,icon:const Icon(Icons.delete_outline_rounded))]),
-    body:Center(child:video
-      ?Column(mainAxisSize:MainAxisSize.min,children:[const Icon(Icons.video_file_outlined,size:64,color:Color(0xFFD7B45A)),const SizedBox(height:12),Text(urdu?'ویڈیو فائل محفوظ ہے':'Video file saved',style:const TextStyle(color:Colors.white70))])
-      :InteractiveViewer(child:Image.file(File(path),fit:BoxFit.contain))),
-  );
+  State<_TfcMediaViewer> createState()=>_TfcMediaViewerState();
+}
+class _TfcMediaViewerState extends State<_TfcMediaViewer>{
+  VideoPlayerController? _controller;
+  @override
+  void initState(){super.initState();if(widget.video){_controller=VideoPlayerController.file(File(widget.path))..initialize().then((_){if(mounted)setState((){});});}}
+  @override
+  void dispose(){_controller?.dispose();super.dispose();}
+  @override
+  Widget build(BuildContext context){
+    final player=_controller;
+    return Scaffold(
+      backgroundColor:Colors.black,
+      appBar:AppBar(backgroundColor:Colors.black,title:Text(widget.urdu?'میڈیا دیکھیں':'View media'),actions:[IconButton(onPressed:widget.onDelete,icon:const Icon(Icons.delete_outline_rounded))]),
+      body:Center(child:widget.video
+        ?player==null||!player.value.isInitialized?const CircularProgressIndicator():AspectRatio(aspectRatio:player.value.aspectRatio,child:Stack(alignment:Alignment.bottomCenter,children:[
+          VideoPlayer(player),
+          VideoProgressIndicator(player,allowScrubbing:true,padding:const EdgeInsets.all(12)),
+          Align(alignment:Alignment.center,child:IconButton(iconSize:58,color:Colors.white,icon:Icon(player.value.isPlaying?Icons.pause_circle_filled:Icons.play_circle_fill),onPressed:()=>setState(()=>player.value.isPlaying?player.pause():player.play()))),
+        ]))
+        :InteractiveViewer(child:Image.file(File(widget.path),fit:BoxFit.contain))),
+    );
+  }
 }
