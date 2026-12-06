@@ -8,6 +8,7 @@ import 'screens/tfc_season_standings_screen.dart';
 import 'screens/tfc_annual_overview_screen.dart';
 import 'screens/tfc_tournaments_screen.dart';
 import 'screens/tfc_match_centre_screen.dart';
+import 'screens/tfc_officials_awards_screen.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -317,9 +318,9 @@ class _TfcShellState extends State<TfcShell> {
             _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑی رجسٹریشن'), tr('Join a club','کلب میں شمولیت'), () => _openPlayerRegistration()),
             _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register club','کلب رجسٹر کریں'), () => _openClubRegistration()),
             _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Stats & reports','اعداد و شمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
-            _actionCard(Icons.sports_rounded, tr('Referees & Coaches','ریفریز اور کوچز'), tr('Officials panel','آفیشلز پینل'), () => _notice(tr('Referees & Coaches','ریفریز اور کوچز'))),
+            _actionCard(Icons.sports_rounded, tr('Referees & Coaches','ریفریز اور کوچز'), tr('Officials panel','آفیشلز پینل'), () => _openOfficialsAwards(0)),
             _actionCard(Icons.gavel_rounded, tr('Rules & Regulations','قواعد و ضوابط'), tr('TFC Rules 2026','TFC قوانین 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
-            _actionCard(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), tr('Honours & profiles','اعزازات اور پروفائلز'), () => _notice(tr('Awards & Legends','اعزازات اور لیجنڈز'))),
+            _actionCard(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), tr('Honours & profiles','اعزازات اور پروفائلز'), () => _openOfficialsAwards(1)),
           ],
         ),
       ),
@@ -468,7 +469,8 @@ THE PRIDE.''','''کھیل۔
     SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.all(20), child: _sectionTitle(tr('TFC SERVICES','ٹی ایف سی سروسز'), tr('Official committee platform','کمیٹی کا آفیشل پلیٹ فارم')))),
     SliverList(delegate: SliverChildListDelegate([
       _service(Icons.admin_panel_settings_rounded, tr('Committee & Staff','کمیٹی اور اسٹاف'), () => _notice(tr('Staff access','اسٹاف رسائی'))),
-      _service(Icons.sports_rounded, tr('Referee Centre','ریفری سینٹر'), () => _notice(tr('Referee Centre','ریفری سینٹر'))),
+      _service(Icons.sports_rounded, tr('Referee Centre','ریفری سینٹر'), () => _openOfficialsAwards(0)),
+      _service(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), () => _openOfficialsAwards(1)),
       _service(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), () => _notice(tr('Player Transfers','پلیئر ٹرانسفر'))),
       _service(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), () => _notice(tr('Media Gallery','میڈیا گیلری'))),
       _service(Icons.contact_support_rounded, tr('Contact TFC','ٹی ایف سی سے رابطہ'), () => _notice(tr('Contact TFC','ٹی ایف سی سے رابطہ'))),
@@ -506,6 +508,12 @@ THE PRIDE.''','''کھیل۔
       ),
     ),
   );
+  void _openOfficialsAwards(int tab) {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => TfcOfficialsAwardsScreen(urdu: widget.urdu),
+    )).then((_) {});
+  }
+
   Future<void> _openPlayerRegistration() async {
     await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => PlayerRegistrationScreen(urdu: widget.urdu),
