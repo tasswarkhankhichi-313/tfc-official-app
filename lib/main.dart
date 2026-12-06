@@ -347,7 +347,11 @@ class _TfcShellState extends State<TfcShell> {
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
           Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6), decoration: BoxDecoration(color: gold.withValues(alpha: .15), borderRadius: BorderRadius.circular(30), border: Border.all(color: gold.withValues(alpha: .55))), child: Text(tr('OFFICIAL DIGITAL PLATFORM','آفیشل ڈیجیٹل پلیٹ فارم'), style: const TextStyle(color: paleGold, fontSize: 8, fontWeight: FontWeight.w900, letterSpacing: .8))),
           const SizedBox(height: 15),
-          Text(tr('THE GAME.\nTHE COMMUNITY.\nTHE PRIDE.','کھیل۔\nکمیونٹی۔\nہماری پہچان۔'), style: const TextStyle(fontSize: 23, height: 1.14, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: .2)),
+          Text(tr('''THE GAME.
+THE COMMUNITY.
+THE PRIDE.''','''کھیل۔
+کمیونٹی۔
+ہماری پہچان۔'''), style: const TextStyle(fontSize: 23, height: 1.14, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: .2)),
           const SizedBox(height: 10),
           Text(tr('Welcome to TFC','ٹی ایف سی میں خوش آمدید'), style: const TextStyle(color: paleGold, fontSize: 12, fontWeight: FontWeight.w700)),
           const SizedBox(height: 13),
