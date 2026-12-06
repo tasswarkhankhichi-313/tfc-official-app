@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520"><defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f5a66c"/><stop offset=".48" stop-color="#285b46"/><stop offset="1" stop-color="#06251a"/></linearGradient>
-<linearGradient id="night" x2="0" y2="1"><stop stop-color="#061a35"/><stop offset=".52" stop-color="#17495a"/><stop offset="1" stop-color="#0b3c27"/></linearGradient>
-<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#4a9b42"/><stop offset="1" stop-color="#06351d"/></linearGradient>
-<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a5"/><stop offset=".45" stop-color="#d9a83c"/><stop offset="1" stop-color="#8b5c17"/></linearGradient>
-<radialGradient id="glow"><stop stop-color="#fff9d7" stop-opacity=".95"/><stop offset="1" stop-color="#fff9d7" stop-opacity="0"/></radialGradient>
-</defs><rect width="1200" height="700" fill="url(#sky)"/><circle cx="800" cy="180" r="170" fill="url(#glow)"/><path d="M0 490Q400 390 1200 470V700H0Z" fill="url(#grass)"/><g transform="translate(760 115)"><path d="M-100 20H100L75 200Q0 290 -75 200Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="9"/><path d="M-100 40Q-230 0 -210 125Q-190 210 -80 170M100 40Q230 0 210 125Q190 210 80 170" fill="none" stroke="url(#gold)" stroke-width="24"/><rect x="-25" y="220" width="50" height="90" fill="url(#gold)"/><rect x="-105" y="300" width="210" height="30" rx="8" fill="#6b4819"/><path d="M-55 65H55" stroke="#fff2bc" stroke-width="8" opacity=".8"/></g></svg>
