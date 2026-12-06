@@ -426,10 +426,6 @@ class _TfcShellState extends State<TfcShell> {
           ],
         ),
       ),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(18, 0, 18, 22), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        const Text('TANDLIANWALA FOOTBALL COMMITTEE', style: TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.w800, letterSpacing: 1)),
-        const SizedBox(width: 8), const Icon(Icons.shield_rounded, color: gold, size: 13),
-      ]))),
     ],
   );
 
