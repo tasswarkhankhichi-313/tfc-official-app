@@ -14,7 +14,6 @@ class TfcAnnualRankingCalculator {
     required List<TfcMatch> matches,
     required List<TfcAnnualTournamentRecord> tournamentRecords,
   }) {
-    final clubById = {for (final club in clubs) club.id: club};
     final stats = <String, _ClubSeasonStats>{
       for (final club in clubs) club.id: _ClubSeasonStats(club),
     };
