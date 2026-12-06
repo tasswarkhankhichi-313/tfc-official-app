@@ -25,6 +25,18 @@ jobs:
           channel: stable
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.tfc --project-name tfc_official .
+      - name: Set Android launcher name
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text()
+          updated, count = re.subn(r'android:label="[^"]+"', 'android:label="TFC"', content, count=1)
+          if count != 1:
+              raise SystemExit("Could not find the Android app label in AndroidManifest.xml")
+          manifest.write_text(updated)
+          PY
       - name: Generate branded app icon and splash screen
         run: |
           dart run flutter_launcher_icons
