@@ -423,12 +423,23 @@ class _TfcShellState extends State<TfcShell> {
             _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑیوں کی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت کی درخواست'), 'assets/images/awards_legends.jpg', () => _openPlayerHub()),
             _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register your club','اپنا کلب رجسٹر کریں'), 'assets/images/contact_tfc.jpg', () => _openClubRegistration()),
             _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Season stats & reports','سیزن کے اعدادوشمار'), 'assets/images/season_team_rankings.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
-            _actionCard(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), tr('Transfer & clearance','ٹرانسفر اور کلیئرنس'), 'assets/images/player_transfers.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerTransfersScreen(urdu: widget.urdu)))),
-            _actionCard(Icons.gavel_rounded, tr('Rules & Regulations','قواعد و ضوابط'), tr('Rules and decisions','قواعد اور فیصلے'), 'assets/images/rules_regulations.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
-            _actionCard(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), tr('TFC photos & videos','TFC تصاویر اور ویڈیوز'), 'assets/images/media_gallery.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcMediaGalleryScreen(urdu: widget.urdu)))),
           ],
         ),
       ),
+      SliverToBoxAdapter(child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 0, 18, 9),
+        child: _sectionTitle(tr('FOOTBALL WORLD','عالمی فٹبال'), tr('News, international fixtures & live scores','خبریں، بین الاقوامی میچز اور لائیو اسکورز')),
+      )),
+      SliverToBoxAdapter(child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
+        child: Column(children: [
+          _quickLinkCard(Icons.public_rounded, tr('Football World News','عالمی فٹبال خبریں'), tr('Latest international football news','تازہ عالمی فٹبال خبریں'), () => setState(() => selected = 1)),
+          const SizedBox(height: 9),
+          _quickLinkCard(Icons.flag_rounded, tr('International Matches','بین الاقوامی میچز'), tr('Fixtures and match centre','شیڈول اور میچ سینٹر'), () => setState(() => selected = 2)),
+          const SizedBox(height: 9),
+          _quickLinkCard(Icons.scoreboard_rounded, tr('Live Scores','لائیو اسکورز'), tr('Follow live match scores','میچز کے لائیو اسکور دیکھیں'), () => setState(() => selected = 2)),
+        ]),
+      )),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(18, 0, 18, 22), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         const Text('TANDLIANWALA FOOTBALL COMMITTEE', style: TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.w800, letterSpacing: 1)),
         const SizedBox(width: 8), const Icon(Icons.shield_rounded, color: gold, size: 13),
@@ -550,6 +561,34 @@ class _TfcShellState extends State<TfcShell> {
     ])),
     const Icon(Icons.arrow_forward_rounded, color: gold, size: 21),
   ]);
+
+  Widget _quickLinkCard(IconData icon, String title, String subtitle, VoidCallback action) => Material(
+    color: const Color(0xFF0B2A1E),
+    borderRadius: BorderRadius.circular(15),
+    child: InkWell(
+      onTap: action,
+      borderRadius: BorderRadius.circular(15),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(color: gold.withValues(alpha: .8), width: 1),
+        ),
+        child: Row(children: [
+          Container(width: 42, height: 42,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF17442E), border: Border.all(color: gold)),
+            child: Icon(icon, color: paleGold, size: 22)),
+          const SizedBox(width: 12),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            Text(title, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 3),
+            Text(subtitle, style: const TextStyle(color: Color(0xFFCAD6CE), fontSize: 10, fontWeight: FontWeight.w600)),
+          ])),
+          const Icon(Icons.arrow_forward_ios_rounded, color: gold, size: 15),
+        ]),
+      ),
+    ),
+  );
 
   Widget _actionCard(IconData icon, String title, String subtitle, String imagePath, VoidCallback action) => Material(
     color: const Color(0xFF0B2A1E),
