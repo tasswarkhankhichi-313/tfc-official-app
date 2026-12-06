@@ -20,6 +20,27 @@ class _TfcSeasonStandingsScreenState extends State<TfcSeasonStandingsScreen> {
 
   Future<void> _reload() async { setState(()=>_future=_store.seasonMatches()); }
 
+  Future<void> _confirmResult(TfcSeasonMatchRecord record) async {
+    final all = await _store.seasonMatches();
+    final updated = all.map((item) => item.id == record.id
+        ? TfcSeasonMatchRecord(
+            id: item.id,
+            seasonYear: item.seasonYear,
+            tournamentName: item.tournamentName,
+            homeTeamId: item.homeTeamId,
+            homeTeamName: item.homeTeamName,
+            awayTeamId: item.awayTeamId,
+            awayTeamName: item.awayTeamName,
+            homeGoals: item.homeGoals,
+            awayGoals: item.awayGoals,
+            matchDate: item.matchDate,
+            isConfirmed: true,
+          )
+        : item).toList();
+    await _store.saveSeasonMatches(updated);
+    if (mounted) setState(() => _future = _store.seasonMatches());
+  }
+
   Future<void> _addResult() async {
     final added=await showDialog<bool>(
       context:context,
@@ -117,7 +138,19 @@ class _TfcSeasonStandingsScreenState extends State<TfcSeasonStandingsScreen> {
               style:const TextStyle(color:_sMuted,fontSize:11,height:1.55),
             )),
             const SizedBox(height:14),
-            Text(tr('Recorded matches','درج شدہ میچز'),style:const TextStyle(color:Color(0xFFF2D995),fontWeight:FontWeight.w900)),
+            if(matches.any((m)=>!m.isConfirmed)) ...[
+              const SizedBox(height:18),
+              Text(tr('Pending result verification','زیرِ تصدیق نتائج'),style:const TextStyle(color:Color(0xFFF2D995),fontWeight:FontWeight.w900)),
+              const SizedBox(height:6),
+              Text(tr('Review these locally entered full-time scores before including them in the official season table.','ان مقامی طور پر درج شدہ فل ٹائم اسکورز کا جائزہ لیں؛ تصدیق کے بعد ہی پوائنٹس ٹیبل میں شامل ہوں گے۔'),style:const TextStyle(color:_sMuted,fontSize:11)),
+              for(final pending in matches.where((m)=>!m.isConfirmed))
+                Card(color:_sc,child:ListTile(
+                  title:Text('${pending.homeTeamName}  ${pending.homeGoals} - ${pending.awayGoals}  ${pending.awayTeamName}',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700)),
+                  subtitle:Text('${pending.tournamentName} • ${pending.matchDate}'),
+                  trailing:TextButton(onPressed:()=>_confirmResult(pending),child:Text(tr('Confirm','تصدیق کریں'))),
+                )),
+            ],
+                        Text(tr('Recorded matches','درج شدہ میچز'),style:const TextStyle(color:Color(0xFFF2D995),fontWeight:FontWeight.w900)),
             for(final m in matches)
               ListTile(
                 contentPadding:const EdgeInsets.symmetric(horizontal:8),
