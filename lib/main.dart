@@ -264,7 +264,7 @@ class _TfcShellState extends State<TfcShell> {
       0 => _dashboard(),
       1 => _simplePage(Icons.newspaper_rounded, tr('Official News', 'سرکاری خبریں'), tr('Committee announcements and verified updates will be published here.', 'کمیٹی کے اعلانات اور تصدیق شدہ اپڈیٹس یہاں شائع ہوں گی۔')),
       2 => _simplePage(Icons.sports_soccer_rounded, tr('Fixtures & Results', 'میچ شیڈول اور نتائج'), tr('Upcoming fixtures, match results and league tables.', 'آنے والے میچز، نتائج اور لیگ ٹیبل۔')),
-      3 => _simplePage(Icons.groups_rounded, tr('Club Directory', 'کلب ڈائریکٹری'), tr('Official club profiles and affiliation status.', 'آفیشل کلب پروفائلز اور رجسٹریشن کی تفصیلات۔')),
+      3 => ClubDirectoryScreen(urdu: widget.urdu),
       _ => _morePage(),
     };
     return Scaffold(
@@ -798,5 +798,99 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
       validator: required ? (value) => value == null || value.trim().isEmpty ? tr('This field is required', 'یہ خانہ پُر کرنا ضروری ہے') : null : null,
     );
   }
+}
+
+\n
+/// Offline club directory and club services overview. It displays locally
+/// saved drafts; only server-approved records can become official later.
+class ClubDirectoryScreen extends StatefulWidget {
+  const ClubDirectoryScreen({super.key, required this.urdu});
+  final bool urdu;
+  @override
+  State<ClubDirectoryScreen> createState() => _ClubDirectoryScreenState();
+}
+
+class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
+  final TfcLocalStore _store = TfcLocalStore();
+  late Future<List<TfcClub>> _clubs = _store.clubs();
+  String tr(String en, String ur) => widget.urdu ? ur : en;
+
+  String _status(TfcApprovalStatus status) => switch (status) {
+    TfcApprovalStatus.draft => tr('Draft', 'ابتدائی مسودہ'),
+    TfcApprovalStatus.submitted => tr('Submitted', 'جمع شدہ'),
+    TfcApprovalStatus.underReview => tr('Under review', 'زیرِ جائزہ'),
+    TfcApprovalStatus.moreInfoRequired => tr('More information required', 'مزید معلومات درکار'),
+    TfcApprovalStatus.approved || TfcApprovalStatus.active => tr('Approved', 'منظور شدہ'),
+    TfcApprovalStatus.rejected => tr('Rejected', 'مسترد'),
+    TfcApprovalStatus.suspended => tr('Suspended', 'معطل'),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomScrollView(slivers: [
+      SliverToBoxAdapter(child: Container(
+        padding: const EdgeInsets.fromLTRB(20, 52, 20, 20),
+        decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF123F2C), Color(0xFF071B13)])),
+        child: Row(children: [
+          const Icon(Icons.shield_rounded, color: paleGold, size: 32),
+          const SizedBox(width: 12),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(tr('CLUB DIRECTORY', 'کلب ڈائریکٹری'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 18)),
+            Text(tr('TFC affiliated clubs', 'ٹی ایف سی سے منسلک کلبز'), style: const TextStyle(color: paleGold, fontSize: 11)),
+          ])),
+          IconButton(onPressed: () => setState(() => _clubs = _store.clubs()), icon: const Icon(Icons.refresh_rounded, color: paleGold)),
+        ]),
+      )),
+      SliverToBoxAdapter(child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(color: const Color(0xFF102B20), borderRadius: BorderRadius.circular(18), border: Border.all(color: gold.withValues(alpha: .25))),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(tr('BENEFITS OF TFC CLUB REGISTRATION', 'TFC کلب رجسٹریشن کی سہولیات'), style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 11)),
+            const SizedBox(height: 12),
+            _benefit(Icons.verified_user_rounded, tr('Official TFC club profile', 'TFC کا آفیشل کلب پروفائل')),
+            _benefit(Icons.groups_rounded, tr('Manage player applications and club roster', 'کھلاڑیوں کی درخواستیں اور کلب روسٹر منظم کریں')),
+            _benefit(Icons.emoji_events_rounded, tr('Apply for TFC tournaments', 'TFC ٹورنامنٹس میں شرکت کی درخواست')),
+            _benefit(Icons.scoreboard_rounded, tr('View fixtures, results and club performance', 'میچ شیڈول، نتائج اور کلب کی کارکردگی دیکھیں')),
+            _benefit(Icons.campaign_rounded, tr('Receive official TFC notices', 'TFC کے سرکاری نوٹس موصول کریں')),
+            const SizedBox(height: 8),
+            Text(tr('Club registration fee: Rs. 1,000. Player accounts and player registration are free.', 'کلب رجسٹریشن فیس: 1,000 روپے۔ کھلاڑیوں کے اکاؤنٹس اور رجسٹریشن مفت ہیں۔'), style: const TextStyle(color: muted, fontSize: 11, height: 1.4)),
+          ]),
+        ),
+      )),
+      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 18, 20, 8), child: Text(tr('SAVED CLUB APPLICATIONS', 'محفوظ کلب درخواستیں'), style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, letterSpacing: .7)))),
+      SliverToBoxAdapter(child: FutureBuilder<List<TfcClub>>(
+        future: _clubs,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) return const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()));
+          final clubs = snapshot.data ?? [];
+          if (clubs.isEmpty) return Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(tr('No club applications saved on this device yet.', 'اس موبائل میں ابھی کوئی کلب درخواست محفوظ نہیں۔'), textAlign: TextAlign.center, style: const TextStyle(color: muted))));
+          return Column(children: clubs.reversed.map((club) => Padding(
+            padding: const EdgeInsets.fromLTRB(18, 5, 18, 7),
+            child: Container(
+              padding: const EdgeInsets.all(15),
+              decoration: BoxDecoration(color: const Color(0xFF10271D), borderRadius: BorderRadius.circular(16), border: Border.all(color: gold.withValues(alpha: .18))),
+              child: Row(children: [
+                const CircleAvatar(backgroundColor: green, child: Icon(Icons.shield_rounded, color: paleGold)),
+                const SizedBox(width: 12),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(club.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                  Text(club.chairmanName ?? '', style: const TextStyle(color: muted, fontSize: 11)),
+                ])),
+                Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5), decoration: BoxDecoration(color: gold.withValues(alpha: .12), borderRadius: BorderRadius.circular(20)), child: Text(_status(club.status), style: const TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.w700))),
+              ]),
+            ),
+          )).toList());
+        },
+      )),
+      const SliverToBoxAdapter(child: SizedBox(height: 28)),
+    ]);
+  }
+
+  Widget _benefit(IconData icon, String text) => Padding(
+    padding: const EdgeInsets.only(bottom: 9),
+    child: Row(children: [Icon(icon, color: gold, size: 18), const SizedBox(width: 10), Expanded(child: Text(text, style: const TextStyle(color: Colors.white, fontSize: 12)))]),
+  );
 }
 
