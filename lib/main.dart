@@ -415,31 +415,17 @@ class _TfcShellState extends State<TfcShell> {
           crossAxisCount: 3,
           mainAxisSpacing: 9,
           crossAxisSpacing: 9,
-          childAspectRatio: 1.02,
+          childAspectRatio: 1.72,
           children: [
             _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), 'assets/images/annual_tournament_archive.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen()))),
-            _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), 'assets/images/referee_centre.jpg', () => setState(() => selected = 2)),
+            _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), 'assets/images/media_gallery.jpg', () => setState(() => selected = 2)),
             _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), 'assets/images/committee_staff.jpg', () => setState(() => selected = 3)),
-            _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑیوں کی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت کی درخواست'), 'assets/images/awards_legends.jpg', () => _openPlayerHub()),
+            _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑیوں کی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت کی درخواست'), 'assets/images/player_transfers.jpg', () => _openPlayerHub()),
             _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register your club','اپنا کلب رجسٹر کریں'), 'assets/images/contact_tfc.jpg', () => _openClubRegistration()),
             _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Season stats & reports','سیزن کے اعدادوشمار'), 'assets/images/season_team_rankings.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
           ],
         ),
       ),
-      SliverToBoxAdapter(child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 9),
-        child: _sectionTitle(tr('FOOTBALL WORLD','عالمی فٹبال'), tr('News, international fixtures & live scores','خبریں، بین الاقوامی میچز اور لائیو اسکورز')),
-      )),
-      SliverToBoxAdapter(child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
-        child: Column(children: [
-          _quickLinkCard(Icons.public_rounded, tr('Football World News','عالمی فٹبال خبریں'), tr('Latest international football news','تازہ عالمی فٹبال خبریں'), () => setState(() => selected = 1)),
-          const SizedBox(height: 9),
-          _quickLinkCard(Icons.flag_rounded, tr('International Matches','بین الاقوامی میچز'), tr('Fixtures and match centre','شیڈول اور میچ سینٹر'), () => setState(() => selected = 2)),
-          const SizedBox(height: 9),
-          _quickLinkCard(Icons.scoreboard_rounded, tr('Live Scores','لائیو اسکورز'), tr('Follow live match scores','میچز کے لائیو اسکور دیکھیں'), () => setState(() => selected = 2)),
-        ]),
-      )),
       SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(18, 0, 18, 22), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         const Text('TANDLIANWALA FOOTBALL COMMITTEE', style: TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.w800, letterSpacing: 1)),
         const SizedBox(width: 8), const Icon(Icons.shield_rounded, color: gold, size: 13),
@@ -484,7 +470,7 @@ class _TfcShellState extends State<TfcShell> {
     ),
     child: Stack(children: [
       Positioned.fill(child: Image.asset('assets/images/tfc_hero_photo.jpg', fit: BoxFit.cover)),
-      Positioned.fill(child: ColoredBox(color: Colors.black.withValues(alpha: .55))),
+      Positioned.fill(child: ColoredBox(color: Colors.black.withValues(alpha: .22))),
       Positioned(right: 13, top: 18, child: Container(
         width: 92, height: 92, padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xDD061D14), border: Border.all(color: gold, width: 3)),
@@ -523,7 +509,7 @@ class _TfcShellState extends State<TfcShell> {
     ),
     child: Stack(children: [
       Positioned.fill(child: Image.asset('assets/images/tfc_matchday_photo.jpg', fit: BoxFit.cover)),
-      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: Colors.black.withValues(alpha: .60)))),
+      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: Colors.black.withValues(alpha: .30)))),
       Column(children: [
         Row(children: [
           const Icon(Icons.calendar_month_rounded, color: gold, size: 19), const SizedBox(width: 7),
@@ -606,7 +592,7 @@ class _TfcShellState extends State<TfcShell> {
           fit: StackFit.expand,
           children: [
             Image.asset(imagePath, fit: BoxFit.cover),
-            const DecoratedBox(decoration: BoxDecoration(color: Color(0xB3000000))),
+            const DecoratedBox(decoration: BoxDecoration(color: Color(0x66000000))),
             Positioned(
               left: 10,
               top: 10,
