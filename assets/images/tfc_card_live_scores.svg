@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f5a66c"/><stop offset=".48" stop-color="#285b46"/><stop offset="1" stop-color="#06251a"/></linearGradient>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#061a35"/><stop offset=".52" stop-color="#17495a"/><stop offset="1" stop-color="#0b3c27"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#4a9b42"/><stop offset="1" stop-color="#06351d"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a5"/><stop offset=".45" stop-color="#d9a83c"/><stop offset="1" stop-color="#8b5c17"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff9d7" stop-opacity=".95"/><stop offset="1" stop-color="#fff9d7" stop-opacity="0"/></radialGradient>
+</defs><rect width="1200" height="700" fill="url(#night)"/><path d="M0 500L1200 400V700H0Z" fill="url(#grass)"/><path d="M650 0L1200 0V700H820Z" fill="#0b1721" opacity=".7"/><g transform="translate(780 330)"><path d="M0 0L420 -130M0 0L420 20M0 0L420 170M70 -210L70 240M200 -250L200 240M330 -270L330 240" stroke="#d7e2e6" stroke-width="9" opacity=".65"/><circle cx="190" cy="30" r="100" fill="#f5f5ec" stroke="#101820" stroke-width="12"/><path d="M190 -10L230 15 215 65 165 65 150 15Z" fill="#111820"/><path d="M100 -15L150 15M280 -15L230 15M110 90L165 65M270 90L215 65" stroke="#111820" stroke-width="20"/></g></svg>
