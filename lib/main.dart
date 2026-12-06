@@ -417,12 +417,15 @@ class _TfcShellState extends State<TfcShell> {
           crossAxisSpacing: 9,
           childAspectRatio: 1.02,
           children: [
-            _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen())), 0),
-            _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), () => setState(() => selected = 2), 1),
-            _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), () => setState(() => selected = 3), 2),
-            _actionCard(Icons.people_alt_rounded, tr('Players','کھلاڑی'), tr('Registration & directory','رجسٹریشن اور ڈائریکٹری'), () => _openPlayerHub(), 3),
-            _actionCard(Icons.add_business_rounded, tr('Club registration','کلب رجسٹریشن'), tr('Register your club','اپنا کلب رجسٹر کریں'), () => _openClubRegistration(), 4),
-            _actionCard(Icons.analytics_rounded, tr('Annual overview','سالانہ جائزہ'), tr('Season stats & reports','سیزن کے اعدادوشمار'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu))), 5),
+            _actionCard(Icons.emoji_events_rounded, tr('Tournaments','ٹورنامنٹس'), tr('Leagues & cups','لیگ اور کپ'), 'assets/images/annual_tournament_archive.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TfcTournamentsScreen()))),
+            _actionCard(Icons.scoreboard_rounded, tr('Live scores','لائیو اسکور'), tr('Match centre','میچ سینٹر'), 'assets/images/media_gallery.jpg', () => setState(() => selected = 2)),
+            _actionCard(Icons.groups_rounded, tr('Our clubs','ہمارے کلبز'), tr('Club directory','کلب ڈائریکٹری'), 'assets/images/committee_staff.jpg', () => setState(() => selected = 3)),
+            _actionCard(Icons.person_add_alt_1_rounded, tr('Player Registration','کھلاڑیوں کی رجسٹریشن'), tr('Apply to join a club','کلب میں شمولیت کی درخواست'), 'assets/images/player_transfers.jpg', () => _openPlayerHub()),
+            _actionCard(Icons.add_business_rounded, tr('Club Registration','کلب رجسٹریشن'), tr('Register your club','اپنا کلب رجسٹر کریں'), 'assets/images/contact_tfc.jpg', () => _openClubRegistration()),
+            _actionCard(Icons.analytics_rounded, tr('Annual Overview','سالانہ جائزہ'), tr('Season stats & reports','سیزن کے اعدادوشمار'), 'assets/images/season_team_rankings.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualOverviewScreen(urdu: widget.urdu)))),
+            _actionCard(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), tr('Transfer & clearance','ٹرانسفر اور کلیئرنس'), 'assets/images/player_transfers.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerTransfersScreen(urdu: widget.urdu)))),
+            _actionCard(Icons.gavel_rounded, tr('Rules & Regulations','قواعد و ضوابط'), tr('Rules and decisions','قواعد اور فیصلے'), 'assets/images/rules_regulations.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
+            _actionCard(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), tr('TFC photos & videos','TFC تصاویر اور ویڈیوز'), 'assets/images/media_gallery.jpg', () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcMediaGalleryScreen(urdu: widget.urdu)))),
           ],
         ),
       ),
@@ -482,7 +485,7 @@ class _TfcShellState extends State<TfcShell> {
             decoration: BoxDecoration(color: const Color(0xAA16472F), borderRadius: BorderRadius.circular(20), border: Border.all(color: gold)),
             child: Text(tr('OFFICIAL DIGITAL PLATFORM','آفیشل ڈیجیٹل پلیٹ فارم'), style: const TextStyle(color: paleGold, fontSize: 8, fontWeight: FontWeight.w900, letterSpacing: .5))),
           const SizedBox(height: 11),
-          Text(tr('THE GAME.\\nTHE COMMUNITY.\\nTHE PRIDE.','کھیل۔\\nکمیونٹی۔\\nہماری پہچان۔'),
+          Text(tr('THE GAME.\nTHE COMMUNITY.\nTHE PRIDE.','کھیل۔\\nکمیونٹی۔\\nہماری پہچان۔'),
             style: const TextStyle(color: Colors.white, fontSize: 22, height: 1.08, fontWeight: FontWeight.w900, letterSpacing: .1, shadows: [Shadow(color: Colors.black87, blurRadius: 8)])),
           const SizedBox(height: 7),
           Text(tr('Welcome to TFC','ٹی ایف سی میں خوش آمدید'), style: const TextStyle(color: paleGold, fontSize: 11, fontWeight: FontWeight.w700, shadows: [Shadow(color: Colors.black, blurRadius: 5)])),
@@ -547,36 +550,64 @@ class _TfcShellState extends State<TfcShell> {
     const Icon(Icons.arrow_forward_rounded, color: gold, size: 21),
   ]);
 
-  Widget _actionCard(IconData icon, String title, String subtitle, VoidCallback action, int art) => Material(
+  Widget _actionCard(IconData icon, String title, String subtitle, String imagePath, VoidCallback action) => Material(
     color: const Color(0xFF0B2A1E),
     borderRadius: BorderRadius.circular(19),
-    child: InkWell(onTap: action, borderRadius: BorderRadius.circular(19), child: Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(19), border: Border.all(color: gold, width: 1.2),
-        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
-          colors: switch (art) {
-            0 => const [Color(0xFF28684A), Color(0xFF0B3424)],
-            1 => const [Color(0xFF12445A), Color(0xFF071E2A)],
-            2 => const [Color(0xFF1C6045), Color(0xFF09271D)],
-            3 => const [Color(0xFF376A43), Color(0xFF0B2D20)],
-            4 => const [Color(0xFF174D3C), Color(0xFF09291F)],
-            _ => const [Color(0xFF1A5B43), Color(0xFF071F17)],
-          }),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: action,
+      borderRadius: BorderRadius.circular(19),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(19),
+          border: Border.all(color: gold, width: 1.2),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Opacity(opacity: .62, child: Image.asset(imagePath, fit: BoxFit.cover)),
+            DecoratedBox(decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Colors.black.withValues(alpha: .10), const Color(0xE6081A12)],
+                stops: const [0.12, 1],
+              ),
+            )),
+            Positioned(
+              left: 10,
+              top: 10,
+              child: Container(
+                width: 37,
+                height: 37,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xDD08271B),
+                  border: Border.all(color: gold, width: 1.2),
+                ),
+                child: Icon(icon, color: paleGold, size: 20),
+              ),
+            ),
+            Positioned(
+              left: 10,
+              right: 7,
+              bottom: 9,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(title, maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13, height: 1.08, shadows: [Shadow(color: Colors.black, blurRadius: 5)])),
+                  const SizedBox(height: 4),
+                  Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Color(0xFFF0F3EF), fontSize: 10, fontWeight: FontWeight.w600, height: 1.05, shadows: [Shadow(color: Colors.black, blurRadius: 4)])),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-      child: Stack(children: [
-        Positioned.fill(child: Image.asset(switch (art) { 0 => 'assets/images/awards_legends.jpg', 1 => 'assets/images/referee_centre.jpg', 2 => 'assets/images/committee_staff.jpg', 3 => 'assets/images/player_transfers.jpg', 4 => 'assets/images/contact_tfc.jpg', _ => 'assets/images/season_team_rankings.jpg' }, fit: BoxFit.cover)),
-        Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.black.withValues(alpha: .02), Colors.black.withValues(alpha: .48)])))),
-        Positioned(left: 10, top: 10, child: Container(width: 37, height: 37,
-          decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xAA08271B), border: Border.all(color: gold, width: 1.2)),
-          child: Icon(icon, color: paleGold, size: 20))),
-        Positioned(left: 10, right: 5, bottom: 9, child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12, height: 1.05)),
-          const SizedBox(height: 4),
-          Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFE4EDE6), fontSize: 9, height: 1.05)),
-        ])),
-      ]),
-    )),
+    ),
   );
 
   Widget _newsCard() => Material(color: const Color(0xFF10271D), borderRadius: BorderRadius.circular(20), child: InkWell(onTap: () => setState(() => selected = 1), borderRadius: BorderRadius.circular(20), child: Padding(padding: const EdgeInsets.all(16), child: Row(children: [
