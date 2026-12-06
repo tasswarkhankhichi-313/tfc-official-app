@@ -529,6 +529,7 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
   final _dob = TextEditingController();
   final _phone = TextEditingController();
   final _club = TextEditingController();
+  String? _bloodGroup;
   TfcPlayerPosition _position = TfcPlayerPosition.unknown;
   bool _saving = false;
   String tr(String en, String ur) => widget.urdu ? ur : en;
@@ -553,6 +554,7 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
         id: 'draft-${DateTime.now().microsecondsSinceEpoch}',
         fullName: _name.text.trim(),
         dateOfBirth: _dob.text.trim(),
+        bloodGroup: _bloodGroup,
         clubId: _club.text.trim().isEmpty ? null : _club.text.trim(),
         position: _position,
         status: TfcApprovalStatus.draft,
@@ -609,6 +611,23 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
                 _field(_phone, tr('Contact phone (optional)', 'رابطہ نمبر (اختیاری)'), keyboard: TextInputType.phone),
                 const SizedBox(height: 14),
                 _field(_club, tr('Club name / ID (optional)', 'کلب کا نام / شناخت (اختیاری)')),
+                const SizedBox(height: 14),
+                DropdownButtonFormField<String>(
+                  value: _bloodGroup,
+                  decoration: InputDecoration(
+                    labelText: tr('Blood group (optional / private)', 'بلڈ گروپ (اختیاری / نجی)'),
+                    helperText: tr('Visible only to authorised TFC staff for emergencies.', 'صرف ہنگامی ضرورت کے لیے مجاز TFC انتظامیہ کو نظر آئے گا۔'),
+                    filled: true,
+                    fillColor: const Color(0xFF10271D),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  dropdownColor: forest,
+                  items: const ['A+','A-','B+','B-','AB+','AB-','O+','O-','Unknown'].map((g) => DropdownMenuItem<String>(
+                    value: g,
+                    child: Text(g),
+                  )).toList(),
+                  onChanged: (v) => setState(() => _bloodGroup = v),
+                ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<TfcPlayerPosition>(
                   value: _position,
