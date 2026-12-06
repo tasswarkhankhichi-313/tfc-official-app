@@ -146,9 +146,43 @@ class _TfcTournamentsScreenState extends State<TfcTournamentsScreen> {
     if (result == null) return;
     final updated = [..._items, result];
     await _store.saveTournaments(updated);
+
+    // Publish the generated draw into the local Match Centre as scheduled
+    // fixtures. BYE slots are not real matches and are intentionally skipped.
+    final existingMatches = await _store.matches();
+    final generatedMatches = <TfcMatch>[];
+    final rounds = result.drawData['rounds'] as Map? ?? const {};
+    for (final roundEntry in rounds.entries) {
+      final roundMatches = roundEntry.value as List? ?? const [];
+      for (final rawMatch in roundMatches) {
+        final match = Map<String, dynamic>.from(rawMatch as Map);
+        final home = (match['homeTeam'] ?? '').toString().trim();
+        final away = (match['awayTeam'] ?? '').toString().trim();
+        if (match['isBye'] == true || home.isEmpty || away.isEmpty ||
+            home.startsWith('Winner of ') || away.startsWith('Winner of ')) {
+          continue;
+        }
+        final roundNumber = match['round'] ?? roundEntry.key;
+        final matchNumber = match['matchNumber'] ?? generatedMatches.length + 1;
+        final id = 'fixture-${result.id}-r${roundNumber}-m${matchNumber}';
+        if (existingMatches.any((saved) => saved.id == id)) continue;
+        generatedMatches.add(TfcMatch(
+          id: id,
+          tournamentId: result.id,
+          homeClubId: home,
+          awayClubId: away,
+          status: TfcMatchStatus.scheduled,
+        ));
+      }
+    }
+    if (generatedMatches.isNotEmpty) {
+      await _store.saveMatches([...existingMatches, ...generatedMatches]);
+    }
     if (!mounted) return;
     setState(() => _items = updated);
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Tournament and fixtures saved on this device.')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text('Tournament saved. ${generatedMatches.length} opening fixtures added to Match Centre.'),
+    ));
   }
 
   String _format(TfcTournamentFormat f) => switch (f) {
