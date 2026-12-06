@@ -13,6 +13,7 @@ import 'screens/tfc_player_transfers_screen.dart';
 import 'screens/tfc_local_admin_review_screen.dart';
 import 'screens/tfc_news_screen.dart';
 import 'screens/tfc_contact_screen.dart';
+import 'screens/tfc_media_gallery_screen.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -476,7 +477,7 @@ THE PRIDE.''','''کھیل۔
       _service(Icons.sports_rounded, tr('Referee Centre','ریفری سینٹر'), () => _openOfficialsAwards(0)),
       _service(Icons.workspace_premium_rounded, tr('Awards & Legends','اعزازات اور لیجنڈز'), () => _openOfficialsAwards(1)),
       _service(Icons.swap_horiz_rounded, tr('Player Transfers','پلیئر ٹرانسفر'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcPlayerTransfersScreen(urdu: widget.urdu)))),
-      _service(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), () => _notice(tr('Media Gallery','میڈیا گیلری'))),
+      _service(Icons.photo_library_rounded, tr('Media Gallery','میڈیا گیلری'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcMediaGalleryScreen(urdu: widget.urdu)))),
       _service(Icons.contact_support_rounded, tr('Contact TFC','ٹی ایف سی سے رابطہ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcContactScreen(urdu: widget.urdu)))),
       _service(Icons.gavel_rounded, tr('Rules & Regulations 2026','قواعد و ضوابط 2026'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcRules2026Screen(urdu: widget.urdu)))),
       _service(Icons.emoji_events_rounded, tr('Annual Tournament Archive','سالانہ ٹورنامنٹ ریکارڈ'), () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TfcAnnualTournamentArchiveScreen(urdu: widget.urdu)))),
