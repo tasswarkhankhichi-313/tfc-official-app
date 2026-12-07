@@ -426,6 +426,33 @@ class _TfcShellState extends State<TfcShell> {
           ],
         ),
       ),
+      SliverToBoxAdapter(child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
+        child: Column(children: [
+          _sectionTitle(tr('INTERNATIONAL FOOTBALL','بین الاقوامی فٹبال'), tr('Live international matches','بین الاقوامی میچز کے لائیو اسکورز')),
+          const SizedBox(height: 9),
+          _quickLinkCard(Icons.public_rounded, tr('International Live Matches','بین الاقوامی لائیو میچز'), tr('Follow international fixtures and live scores','بین الاقوامی میچز اور لائیو اسکور دیکھیں'), () => setState(() => selected = 2)),
+        ]),
+      )),
+      SliverToBoxAdapter(child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+        child: Column(children: [
+          _sectionTitle(tr('NATIONAL FOOTBALL','قومی فٹبال'), tr('Pakistan football news and matches','پاکستانی فٹبال خبریں اور میچز')),
+          const SizedBox(height: 9),
+          _quickLinkCard(Icons.newspaper_rounded, tr('National Football News & Matches','قومی فٹبال خبریں اور میچز'), tr('News, fixtures and match updates','خبریں، شیڈول اور میچ اپڈیٹس'), () => setState(() => selected = 1)),
+        ]),
+      )),
+      SliverToBoxAdapter(child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 22),
+        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Image.asset('assets/images/Zarar_Digital_Art_Logo.png', width: 28, height: 28, fit: BoxFit.contain),
+          const SizedBox(width: 8),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            Text(tr('Powered by','بذریعہ'), style: const TextStyle(color: Color(0xFFCAD6CE), fontSize: 9, fontWeight: FontWeight.w600)),
+            const Text('ZARAR DIGITAL ART', style: TextStyle(color: paleGold, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: .7)),
+          ]),
+        ]),
+      )),
     ],
   );
 
@@ -466,12 +493,8 @@ class _TfcShellState extends State<TfcShell> {
     ),
     child: Stack(children: [
       Positioned.fill(child: Image.asset('assets/images/tfc_hero_photo.jpg', fit: BoxFit.cover)),
-      Positioned.fill(child: ColoredBox(color: Colors.black.withValues(alpha: .22))),
-      Positioned(right: 13, top: 18, child: Container(
-        width: 92, height: 92, padding: const EdgeInsets.all(5),
-        decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xDD061D14), border: Border.all(color: gold, width: 3)),
-        child: _crest(82),
-      )),
+      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.centerLeft, end: Alignment.centerRight, colors: [Colors.black.withValues(alpha: .58), Colors.black.withValues(alpha: .28), Colors.black.withValues(alpha: .04)], stops: const [0.0, .48, 1.0])))),
+      Positioned(right: 13, top: 18, child: _crest(92)),
       Padding(padding: const EdgeInsets.fromLTRB(18, 15, 112, 13), child: Column(
         crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center,
         children: [
