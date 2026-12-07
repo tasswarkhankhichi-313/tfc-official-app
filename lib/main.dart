@@ -860,8 +860,8 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
   String? _bloodGroup;
   TfcPlayerPosition _position = TfcPlayerPosition.unknown;
   bool _saving = false;
-  String? _logoPath;
-  final ImagePicker _logoPicker = ImagePicker();
+  String? _photoPath;
+  final ImagePicker _photoPicker = ImagePicker();
   String tr(String en, String ur) => widget.urdu ? ur : en;
 
   @override
@@ -871,6 +871,65 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
     _phone.dispose();
     _club.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickPlayerPhoto() async {
+    try {
+      final picked = await _photoPicker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 88,
+        maxWidth: 1200,
+        maxHeight: 1200,
+      );
+      if (picked == null) return;
+      final directory = await getApplicationDocumentsDirectory();
+      final extension = picked.path.contains('.') ? picked.path.split('.').last.toLowerCase() : 'jpg';
+      final destination = File('${directory.path}/player_photo_${DateTime.now().microsecondsSinceEpoch}.$extension');
+      await File(picked.path).copy(destination.path);
+      if (!mounted) return;
+      setState(() => _photoPath = destination.path);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr('Could not select player photo: $e', 'کھلاڑی کی تصویر منتخب نہیں ہو سکی: $e')),
+      ));
+    }
+  }
+
+  Widget _playerPhotoPicker() {
+    final hasPhoto = _photoPath != null && File(_photoPath!).existsSync();
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: const Color(0xFF10271D),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: gold.withValues(alpha: .55)),
+      ),
+      child: Row(children: [
+        CircleAvatar(
+          radius: 39,
+          backgroundColor: forest,
+          backgroundImage: hasPhoto ? FileImage(File(_photoPath!)) : null,
+          child: hasPhoto ? null : const Icon(Icons.person_rounded, color: paleGold, size: 38),
+        ),
+        const SizedBox(width: 14),
+        Expanded(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr('Player Photo', 'کھلاڑی کی تصویر'), style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 14)),
+            const SizedBox(height: 4),
+            Text(tr('Add a clear player profile photo (optional)', 'کھلاڑی کی واضح پروفائل تصویر لگائیں (اختیاری)'), style: const TextStyle(color: muted, fontSize: 11)),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _saving ? null : _pickPlayerPhoto,
+              icon: const Icon(Icons.photo_library_outlined, size: 17),
+              label: Text(hasPhoto ? tr('Change Photo', 'تصویر تبدیل کریں') : tr('Upload Photo', 'تصویر اپلوڈ کریں')),
+              style: OutlinedButton.styleFrom(foregroundColor: paleGold, side: const BorderSide(color: gold), visualDensity: VisualDensity.compact),
+            ),
+          ],
+        )),
+      ]),
+    );
   }
 
   Future<void> _saveDraft() async {
@@ -884,6 +943,7 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
         id: 'draft-${DateTime.now().microsecondsSinceEpoch}',
         fullName: _name.text.trim(),
         dateOfBirth: _dob.text.trim(),
+        photoPath: _photoPath,
         bloodGroup: _bloodGroup,
         clubId: _club.text.trim().isEmpty ? null : _club.text.trim(),
         position: _position,
@@ -934,6 +994,8 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
                   ),
                 ),
                 const SizedBox(height: 22),
+                _playerPhotoPicker(),
+                const SizedBox(height: 16),
                 _field(_name, tr('Player full name *', 'کھلاڑی کا پورا نام *'), required: true),
                 const SizedBox(height: 14),
                 _field(_dob, tr('Date of birth (YYYY-MM-DD)', 'تاریخ پیدائش (سال-مہینہ-دن)'), hint: '2005-08-21'),
