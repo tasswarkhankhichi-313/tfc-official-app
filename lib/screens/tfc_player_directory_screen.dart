@@ -66,7 +66,7 @@ class _TfcPlayerDirectoryScreenState extends State<TfcPlayerDirectoryScreen>{
           padding:const EdgeInsets.all(12),itemCount:_visible.length,itemBuilder:(ctx,i){
             final p=_visible[i];
             return Card(color:const Color(0xFF10271D),margin:const EdgeInsets.only(bottom:9),child:ListTile(
-              leading:CircleAvatar(backgroundColor:const Color(0xFF174D35),backgroundImage:p.photoPath!=null?FileImage(File(p.photoPath!)):null,child:p.photoPath==null?const Icon(Icons.person,color:Color(0xFFD7B45A)):null),
+              leading:CircleAvatar(backgroundColor:const Color(0xFF174D35),backgroundImage:p.photoPath!=null && File(p.photoPath!).existsSync()?FileImage(File(p.photoPath!)):null,child:p.photoPath==null || !File(p.photoPath!).existsSync()?const Icon(Icons.person,color:Color(0xFFD7B45A)):null),
               title:Text(p.fullName,style:const TextStyle(fontWeight:FontWeight.w800)),
               subtitle:Text('${_club(p.clubId)}\n${_position(p.position)} • ${_status(p.status)}',style:const TextStyle(color:Colors.white70,fontSize:11),maxLines:2),
               isThreeLine:true,
@@ -80,14 +80,36 @@ class _TfcPlayerDirectoryScreenState extends State<TfcPlayerDirectoryScreen>{
     ),
   );
   Widget _chip(String value,String label)=>Padding(padding:const EdgeInsets.only(right:6),child:ChoiceChip(label:Text(label),selected:_filter==value,onSelected:(_)=>setState(()=>_filter=value),selectedColor:const Color(0xFFD7B45A),backgroundColor:const Color(0xFF10271D),labelStyle:TextStyle(color:_filter==value?const Color(0xFF06130F):Colors.white,fontSize:11)));
-  void _details(TfcPlayer p)=>showModalBottomSheet<void>(context:context,backgroundColor:const Color(0xFF10271D),builder:(ctx)=>SafeArea(child:Padding(padding:const EdgeInsets.all(20),child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Text(p.fullName,style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900)),
-    const SizedBox(height:12),
-    _detail(tr('Club','کلب'),_club(p.clubId)),
-    _detail(tr('Position','پوزیشن'),_position(p.position)),
-    _detail(tr('Shirt number','شرٹ نمبر'),p.shirtNumber?.toString()??'—'),
-    _detail(tr('Registration number','رجسٹریشن نمبر'),p.registrationNumber??'—'),
-    _detail(tr('Status','حیثیت'),_status(p.status)),
-  ]))));
+  void _details(TfcPlayer p) {
+    final hasPhoto = p.photoPath != null && File(p.photoPath!).existsSync();
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF10271D),
+      isScrollControlled: true,
+      builder: (ctx) => Directionality(
+        textDirection: widget.urdu ? TextDirection.rtl : TextDirection.ltr,
+        child: SafeArea(child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            CircleAvatar(
+              radius: 42,
+              backgroundColor: const Color(0xFF174D35),
+              backgroundImage: hasPhoto ? FileImage(File(p.photoPath!)) : null,
+              child: hasPhoto ? null : const Icon(Icons.person, color: Color(0xFFD7B45A), size: 42),
+            ),
+            const SizedBox(height: 12),
+            Text(p.fullName, textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 14),
+            _detail(tr('Club','کلب'),_club(p.clubId)),
+            _detail(tr('Date of birth','تاریخ پیدائش'),p.dateOfBirth??'—'),
+            _detail(tr('Position','پوزیشن'),_position(p.position)),
+            _detail(tr('Shirt number','شرٹ نمبر'),p.shirtNumber?.toString()??'—'),
+            _detail(tr('Registration number','رجسٹریشن نمبر'),p.registrationNumber??'—'),
+            _detail(tr('Status','حیثیت'),_status(p.status)),
+          ]),
+        )),
+      ),
+    );
+  }
   Widget _detail(String label,String value)=>Padding(padding:const EdgeInsets.only(bottom:9),child:Row(children:[SizedBox(width:130,child:Text(label,style:const TextStyle(color:Colors.white60))),Expanded(child:Text(value,style:const TextStyle(fontWeight:FontWeight.w700)))]));
 }
