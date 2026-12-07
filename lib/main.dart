@@ -1097,6 +1097,7 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
   final ImagePicker _logoPicker = ImagePicker();
   bool _saving = false;
   String? _logoPath;
+  String? _managerPhotoPath;
   String tr(String en, String ur) => widget.urdu ? ur : en;
 
   @override
@@ -1136,6 +1137,45 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
     }
   }
 
+  Future<void> _pickManagerPhoto() async {
+    try {
+      final picked = await _logoPicker.pickImage(source: ImageSource.gallery, imageQuality: 88, maxWidth: 1200, maxHeight: 1200);
+      if (picked == null) return;
+      final directory = await getApplicationDocumentsDirectory();
+      final extension = picked.path.contains('.') ? picked.path.split('.').last.toLowerCase() : 'jpg';
+      final destination = File('${directory.path}/club_manager_${DateTime.now().microsecondsSinceEpoch}.$extension');
+      await File(picked.path).copy(destination.path);
+      if (!mounted) return;
+      setState(() => _managerPhotoPath = destination.path);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Could not select manager photo: $e', 'مینیجر کی تصویر منتخب نہیں ہو سکی: $e'))));
+    }
+  }
+
+  Widget _managerPhotoPicker() {
+    final hasPhoto = _managerPhotoPath != null && File(_managerPhotoPath!).existsSync();
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(color: const Color(0xFF10271D), borderRadius: BorderRadius.circular(16), border: Border.all(color: gold.withValues(alpha: .55))),
+      child: Row(children: [
+        CircleAvatar(radius: 38, backgroundColor: forest, backgroundImage: hasPhoto ? FileImage(File(_managerPhotoPath!)) : null,
+          child: hasPhoto ? null : const Icon(Icons.person_pin_rounded, color: paleGold, size: 38)),
+        const SizedBox(width: 14),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(tr('Coach / Club Manager Photo', 'کوچ / کلب مینیجر کی تصویر'), style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 14)),
+          const SizedBox(height: 4),
+          Text(tr('Show the club representative with the club profile (optional)', 'کلب پروفائل کے ساتھ نمائندے کی تصویر دکھائیں (اختیاری)'), style: const TextStyle(color: muted, fontSize: 11)),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(onPressed: _saving ? null : _pickManagerPhoto,
+            icon: const Icon(Icons.photo_library_outlined, size: 17),
+            label: Text(hasPhoto ? tr('Change Photo', 'تصویر تبدیل کریں') : tr('Upload Photo', 'تصویر اپلوڈ کریں')),
+            style: OutlinedButton.styleFrom(foregroundColor: paleGold, side: const BorderSide(color: gold), visualDensity: VisualDensity.compact)),
+        ])),
+      ]),
+    );
+  }
+
   Future<void> _saveClubDraft() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
@@ -1147,6 +1187,7 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
         id: 'club-draft-${DateTime.now().microsecondsSinceEpoch}',
         name: _clubName.text.trim(),
         logoPath: _logoPath,
+        managerPhotoPath: _managerPhotoPath,
         chairmanName: _manager.text.trim(),
         contactPhone: _phone.text.trim(),
         address: _address.text.trim(),
@@ -1211,6 +1252,8 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
                 ),
                 const SizedBox(height: 20),
                 _clubLogoPicker(),
+                const SizedBox(height: 14),
+                _managerPhotoPicker(),
                 const SizedBox(height: 16),
                 _clubField(_clubName, tr('Club name *', 'کلب کا نام *'), required: true),
                 const SizedBox(height: 13),
@@ -1500,6 +1543,7 @@ class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
 
   void _showClubDetails(TfcClub club) {
     final hasLogo = club.logoPath != null && File(club.logoPath!).existsSync();
+    final hasManagerPhoto = club.managerPhotoPath != null && File(club.managerPhotoPath!).existsSync();
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFF10271D),
@@ -1509,12 +1553,23 @@ class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
         child: SafeArea(child: Padding(
           padding: const EdgeInsets.fromLTRB(22, 22, 22, 28),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            CircleAvatar(
-              radius: 42,
-              backgroundColor: green,
-              backgroundImage: hasLogo ? FileImage(File(club.logoPath!)) : null,
-              child: hasLogo ? null : const Icon(Icons.shield_rounded, color: paleGold, size: 42),
-            ),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Column(children: [
+                CircleAvatar(radius: 38, backgroundColor: green,
+                  backgroundImage: hasLogo ? FileImage(File(club.logoPath!)) : null,
+                  child: hasLogo ? null : const Icon(Icons.shield_rounded, color: paleGold, size: 38)),
+                const SizedBox(height: 5),
+                Text(tr('Club Logo', 'کلب لوگو'), style: const TextStyle(color: muted, fontSize: 10)),
+              ]),
+              const SizedBox(width: 26),
+              Column(children: [
+                CircleAvatar(radius: 38, backgroundColor: green,
+                  backgroundImage: hasManagerPhoto ? FileImage(File(club.managerPhotoPath!)) : null,
+                  child: hasManagerPhoto ? null : const Icon(Icons.person_pin_rounded, color: paleGold, size: 38)),
+                const SizedBox(height: 5),
+                Text(tr('Coach / Manager', 'کوچ / مینیجر'), style: const TextStyle(color: muted, fontSize: 10)),
+              ]),
+            ]),
             const SizedBox(height: 12),
             Text(club.name, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
             const SizedBox(height: 14),
