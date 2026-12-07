@@ -1,4 +1,7 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'models/tfc_models.dart';
 import 'data/tfc_local_store.dart';
@@ -857,6 +860,8 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
   String? _bloodGroup;
   TfcPlayerPosition _position = TfcPlayerPosition.unknown;
   bool _saving = false;
+  String? _logoPath;
+  final ImagePicker _logoPicker = ImagePicker();
   String tr(String en, String ur) => widget.urdu ? ur : en;
 
   @override
@@ -1040,6 +1045,33 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
     super.dispose();
   }
 
+  Future<void> _pickClubLogo() async {
+    try {
+      final picked = await _logoPicker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 88,
+        maxWidth: 1200,
+        maxHeight: 1200,
+      );
+      if (picked == null) return;
+      final directory = await getApplicationDocumentsDirectory();
+      final extension = picked.path.contains('.')
+          ? picked.path.split('.').last.toLowerCase()
+          : 'jpg';
+      final destination = File(
+        '${directory.path}/club_logo_${DateTime.now().microsecondsSinceEpoch}.$extension',
+      );
+      await File(picked.path).copy(destination.path);
+      if (!mounted) return;
+      setState(() => _logoPath = destination.path);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr('Could not select club logo: $e', 'کلب کا لوگو منتخب نہیں ہو سکا: $e')),
+      ));
+    }
+  }
+
   Future<void> _saveClubDraft() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
@@ -1050,6 +1082,7 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
       clubs.add(TfcClub(
         id: 'club-draft-${DateTime.now().microsecondsSinceEpoch}',
         name: _clubName.text.trim(),
+        logoPath: _logoPath,
         chairmanName: _manager.text.trim(),
         contactPhone: _phone.text.trim(),
         address: _address.text.trim(),
@@ -1113,6 +1146,8 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
+                _clubLogoPicker(),
+                const SizedBox(height: 16),
                 _clubField(_clubName, tr('Club name *', 'کلب کا نام *'), required: true),
                 const SizedBox(height: 13),
                 _clubField(_manager, tr('Owner / club manager name *', 'مالک / کلب مینیجر کا نام *'), required: true),
@@ -1137,6 +1172,55 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _clubLogoPicker() {
+    final hasLogo = _logoPath != null && File(_logoPath!).existsSync();
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: const Color(0xFF10271D),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: gold.withValues(alpha: .55)),
+      ),
+      child: Row(children: [
+        Container(
+          width: 76,
+          height: 76,
+          decoration: BoxDecoration(
+            color: forest,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: gold.withValues(alpha: .7)),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: hasLogo
+              ? Image.file(File(_logoPath!), fit: BoxFit.contain)
+              : const Icon(Icons.shield_outlined, color: paleGold, size: 38),
+        ),
+        const SizedBox(width: 14),
+        Expanded(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr('Club Logo','کلب کا لوگو'),
+              style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 14)),
+            const SizedBox(height: 4),
+            Text(tr('Upload your club badge or logo (optional)','اپنے کلب کا بیج یا لوگو اپلوڈ کریں (اختیاری)'),
+              style: const TextStyle(color: muted, fontSize: 11)),
+            const SizedBox(height: 9),
+            OutlinedButton.icon(
+              onPressed: _saving ? null : _pickClubLogo,
+              icon: const Icon(Icons.upload_rounded, size: 17),
+              label: Text(hasLogo ? tr('Change Logo','لوگو تبدیل کریں') : tr('Upload Logo','لوگو اپلوڈ کریں')),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: paleGold,
+                side: const BorderSide(color: gold),
+                visualDensity: VisualDensity.compact,
+              ),
+            ),
+          ],
+        )),
+      ]),
     );
   }
 
