@@ -66,21 +66,21 @@ class TfcPlayer {
 class TfcClub {
   const TfcClub({
     required this.id, required this.name, this.logoPath, this.address,
-    this.chairmanName, this.contactPhone, this.status = TfcApprovalStatus.draft,
+    this.chairmanName, this.managerPhotoPath, this.contactPhone, this.status = TfcApprovalStatus.draft,
     this.foundedOn, this.createdAt, this.updatedAt,
   });
   final String id, name;
-  final String? logoPath, address, chairmanName, contactPhone, foundedOn, createdAt, updatedAt;
+  final String? logoPath, managerPhotoPath, address, chairmanName, contactPhone, foundedOn, createdAt, updatedAt;
   final TfcApprovalStatus status;
   Map<String, Object?> toJson() => {
     'id': id, 'name': name, 'logoPath': logoPath, 'address': address,
-    'chairmanName': chairmanName, 'contactPhone': contactPhone,
+    'chairmanName': chairmanName, 'managerPhotoPath': managerPhotoPath, 'contactPhone': contactPhone,
     'status': status.name, 'foundedOn': foundedOn, 'createdAt': createdAt, 'updatedAt': updatedAt,
   };
   factory TfcClub.fromJson(Map<String, dynamic> json) => TfcClub(
     id: json['id'] as String, name: json['name'] as String,
     logoPath: json['logoPath'] as String?, address: json['address'] as String?,
-    chairmanName: json['chairmanName'] as String?, contactPhone: json['contactPhone'] as String?,
+    chairmanName: json['chairmanName'] as String?, managerPhotoPath: json['managerPhotoPath'] as String?, contactPhone: json['contactPhone'] as String?,
     status: approvalStatusFromName(json['status'] as String?),
     foundedOn: json['foundedOn'] as String?, createdAt: json['createdAt'] as String?, updatedAt: json['updatedAt'] as String?,
   );
