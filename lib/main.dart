@@ -1163,9 +1163,9 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
           child: hasPhoto ? null : const Icon(Icons.person_pin_rounded, color: paleGold, size: 38)),
         const SizedBox(width: 14),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(tr('Coach / Club Manager Photo', 'کوچ / کلب مینیجر کی تصویر'), style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 14)),
+          Text(tr('Club Owner Photo', 'کلب اونر کی تصویر'), style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 14)),
           const SizedBox(height: 4),
-          Text(tr('Show the club representative with the club profile (optional)', 'کلب پروفائل کے ساتھ نمائندے کی تصویر دکھائیں (اختیاری)'), style: const TextStyle(color: muted, fontSize: 11)),
+          Text(tr('The registered club owner will appear on the club profile (optional)', 'رجسٹرڈ کلب اونر کی تصویر کلب پروفائل پر دکھائی جائے گی (اختیاری)'), style: const TextStyle(color: muted, fontSize: 11)),
           const SizedBox(height: 8),
           OutlinedButton.icon(onPressed: _saving ? null : _pickManagerPhoto,
             icon: const Icon(Icons.photo_library_outlined, size: 17),
@@ -1188,6 +1188,8 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
         name: _clubName.text.trim(),
         logoPath: _logoPath,
         managerPhotoPath: _managerPhotoPath,
+        ownerName: _manager.text.trim(),
+        ownerPhotoPath: _managerPhotoPath,
         chairmanName: _manager.text.trim(),
         contactPhone: _phone.text.trim(),
         address: _address.text.trim(),
@@ -1257,7 +1259,7 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
                 const SizedBox(height: 16),
                 _clubField(_clubName, tr('Club name *', 'کلب کا نام *'), required: true),
                 const SizedBox(height: 13),
-                _clubField(_manager, tr('Owner / club manager name *', 'مالک / کلب مینیجر کا نام *'), required: true),
+                _clubField(_manager, tr('Club Owner Full Name *', 'کلب اونر کا پورا نام *'), required: true),
                 const SizedBox(height: 13),
                 _clubField(_phone, tr('Contact phone *', 'رابطہ نمبر *'), required: true, keyboard: TextInputType.phone),
                 const SizedBox(height: 13),
@@ -1543,7 +1545,8 @@ class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
 
   void _showClubDetails(TfcClub club) {
     final hasLogo = club.logoPath != null && File(club.logoPath!).existsSync();
-    final hasManagerPhoto = club.managerPhotoPath != null && File(club.managerPhotoPath!).existsSync();
+    final ownerPhoto = club.ownerPhotoPath ?? club.managerPhotoPath;
+    final hasManagerPhoto = ownerPhoto != null && File(ownerPhoto).existsSync();
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFF10271D),
@@ -1564,17 +1567,17 @@ class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
               const SizedBox(width: 26),
               Column(children: [
                 CircleAvatar(radius: 38, backgroundColor: green,
-                  backgroundImage: hasManagerPhoto ? FileImage(File(club.managerPhotoPath!)) : null,
+                  backgroundImage: hasManagerPhoto ? FileImage(File(ownerPhoto!)) : null,
                   child: hasManagerPhoto ? null : const Icon(Icons.person_pin_rounded, color: paleGold, size: 38)),
                 const SizedBox(height: 5),
-                Text(tr('Coach / Manager', 'کوچ / مینیجر'), style: const TextStyle(color: muted, fontSize: 10)),
+                Text(tr('Club Owner', 'کلب اونر'), style: const TextStyle(color: muted, fontSize: 10)),
               ]),
             ]),
             const SizedBox(height: 12),
             Text(club.name, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
             const SizedBox(height: 14),
             _clubDetail(tr('Approval status', 'منظوری کی حیثیت'), _status(club.status)),
-            _clubDetail(tr('Chairman / Manager', 'چیئرمین / مینیجر'), club.chairmanName ?? '—'),
+            _clubDetail(tr('Club Owner', 'کلب اونر'), club.ownerName ?? club.chairmanName ?? '—'),
             _clubDetail(tr('Contact number', 'رابطہ نمبر'), club.contactPhone ?? '—'),
             _clubDetail(tr('Address', 'پتہ'), club.address ?? '—'),
             _clubDetail(tr('Founded', 'قیام'), club.foundedOn ?? '—'),
