@@ -1543,46 +1543,140 @@ class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
     ),
   );
 
-  void _showClubDetails(TfcClub club) {
+  Future<void> _showClubDetails(TfcClub club) async {
+    final players = await _store.players();
+    if (!mounted) return;
+    final squad = players.where((p) {
+      final sameClub = (p.clubId ?? '').trim().toLowerCase() == club.id.toLowerCase() ||
+          (p.clubId ?? '').trim().toLowerCase() == club.name.trim().toLowerCase();
+      final approved = p.status == TfcApprovalStatus.approved || p.status == TfcApprovalStatus.active;
+      return sameClub && approved;
+    }).toList()
+      ..sort((a, b) => (a.shirtNumber ?? 999).compareTo(b.shirtNumber ?? 999));
     final hasLogo = club.logoPath != null && File(club.logoPath!).existsSync();
     final ownerPhoto = club.ownerPhotoPath ?? club.managerPhotoPath;
-    final hasManagerPhoto = ownerPhoto != null && File(ownerPhoto).existsSync();
+    final hasOwnerPhoto = ownerPhoto != null && File(ownerPhoto).existsSync();
+
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFF10271D),
       isScrollControlled: true,
       builder: (ctx) => Directionality(
         textDirection: widget.urdu ? TextDirection.rtl : TextDirection.ltr,
-        child: SafeArea(child: Padding(
-          padding: const EdgeInsets.fromLTRB(22, 22, 22, 28),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Column(children: [
-                CircleAvatar(radius: 38, backgroundColor: green,
-                  backgroundImage: hasLogo ? FileImage(File(club.logoPath!)) : null,
-                  child: hasLogo ? null : const Icon(Icons.shield_rounded, color: paleGold, size: 38)),
-                const SizedBox(height: 5),
-                Text(tr('Club Logo', 'کلب لوگو'), style: const TextStyle(color: muted, fontSize: 10)),
+        child: SafeArea(child: FractionallySizedBox(
+          heightFactor: .88,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Column(children: [
+                  CircleAvatar(radius: 38, backgroundColor: green,
+                    backgroundImage: hasLogo ? FileImage(File(club.logoPath!)) : null,
+                    child: hasLogo ? null : const Icon(Icons.shield_rounded, color: paleGold, size: 38)),
+                  const SizedBox(height: 5),
+                  Text(tr('Club Logo', 'کلب لوگو'), style: const TextStyle(color: muted, fontSize: 10)),
+                ]),
+                const SizedBox(width: 26),
+                Column(children: [
+                  CircleAvatar(radius: 38, backgroundColor: green,
+                    backgroundImage: hasOwnerPhoto ? FileImage(File(ownerPhoto!)) : null,
+                    child: hasOwnerPhoto ? null : const Icon(Icons.person_pin_rounded, color: paleGold, size: 38)),
+                  const SizedBox(height: 5),
+                  Text(tr('Club Owner', 'کلب اونر'), style: const TextStyle(color: muted, fontSize: 10)),
+                ]),
               ]),
-              const SizedBox(width: 26),
-              Column(children: [
-                CircleAvatar(radius: 38, backgroundColor: green,
-                  backgroundImage: hasManagerPhoto ? FileImage(File(ownerPhoto!)) : null,
-                  child: hasManagerPhoto ? null : const Icon(Icons.person_pin_rounded, color: paleGold, size: 38)),
-                const SizedBox(height: 5),
-                Text(tr('Club Owner', 'کلب اونر'), style: const TextStyle(color: muted, fontSize: 10)),
+              const SizedBox(height: 12),
+              Text(club.name, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
+              const SizedBox(height: 14),
+              _clubDetail(tr('Approval status', 'منظوری کی حیثیت'), _status(club.status)),
+              _clubDetail(tr('Club Owner', 'کلب اونر'), club.ownerName ?? club.chairmanName ?? '—'),
+              _clubDetail(tr('Contact number', 'رابطہ نمبر'), club.contactPhone ?? '—'),
+              _clubDetail(tr('Address', 'پتہ'), club.address ?? '—'),
+              _clubDetail(tr('Founded', 'قیام'), club.foundedOn ?? '—'),
+              const SizedBox(height: 16),
+              Row(children: [
+                Expanded(child: Text(tr('OFFICIAL SQUAD', 'مکمل اسکواڈ'), style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 15))),
+                Text('${squad.length} ${tr('Players', 'کھلاڑی')}', style: const TextStyle(color: muted, fontSize: 11)),
               ]),
+              const SizedBox(height: 10),
+              if (squad.isEmpty)
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(color: forest, borderRadius: BorderRadius.circular(14), border: Border.all(color: gold.withValues(alpha: .25))),
+                  child: Text(
+                    tr('No approved players are linked to this club yet. Approved player registrations will appear here automatically.',
+                       'ابھی اس کلب کے ساتھ کوئی منظور شدہ کھلاڑی منسلک نہیں۔ کھلاڑیوں کی منظور شدہ رجسٹریشن یہاں خود ظاہر ہوگی۔'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: muted, fontSize: 11, height: 1.5),
+                  ),
+                )
+              else
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: squad.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4, crossAxisSpacing: 8, mainAxisSpacing: 10, childAspectRatio: .76,
+                  ),
+                  itemBuilder: (context, index) {
+                    final player = squad[index];
+                    final hasPhoto = player.photoPath != null && File(player.photoPath!).existsSync();
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => _showClubSquadPlayer(player, club),
+                      child: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(color: forest, borderRadius: BorderRadius.circular(12), border: Border.all(color: gold.withValues(alpha: .22))),
+                        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          CircleAvatar(radius: 27, backgroundColor: green,
+                            backgroundImage: hasPhoto ? FileImage(File(player.photoPath!)) : null,
+                            child: hasPhoto ? null : const Icon(Icons.person, color: paleGold, size: 25)),
+                          const SizedBox(height: 5),
+                          Text(player.fullName, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700)),
+                          const SizedBox(height: 3),
+                          Text('#${player.shirtNumber ?? '—'}', style: const TextStyle(color: paleGold, fontSize: 10, fontWeight: FontWeight.w900)),
+                        ]),
+                      ),
+                    );
+                  },
+                ),
+              const SizedBox(height: 12),
+              Text(
+                tr('Only approved players are shown in the official squad.', 'آفیشل اسکواڈ میں صرف منظور شدہ کھلاڑی دکھائے جاتے ہیں۔'),
+                style: const TextStyle(color: muted, fontSize: 10),
+                textAlign: TextAlign.center,
+              ),
             ]),
-            const SizedBox(height: 12),
-            Text(club.name, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 14),
-            _clubDetail(tr('Approval status', 'منظوری کی حیثیت'), _status(club.status)),
-            _clubDetail(tr('Club Owner', 'کلب اونر'), club.ownerName ?? club.chairmanName ?? '—'),
-            _clubDetail(tr('Contact number', 'رابطہ نمبر'), club.contactPhone ?? '—'),
-            _clubDetail(tr('Address', 'پتہ'), club.address ?? '—'),
-            _clubDetail(tr('Founded', 'قیام'), club.foundedOn ?? '—'),
-          ]),
+          ),
         )),
+      ),
+    );
+  }
+
+  void _showClubSquadPlayer(TfcPlayer player, TfcClub club) {
+    final hasPhoto = player.photoPath != null && File(player.photoPath!).existsSync();
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Directionality(
+        textDirection: widget.urdu ? TextDirection.rtl : TextDirection.ltr,
+        child: AlertDialog(
+          backgroundColor: const Color(0xFF10271D),
+          title: Text(player.fullName, textAlign: TextAlign.center),
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            CircleAvatar(radius: 48, backgroundColor: green,
+              backgroundImage: hasPhoto ? FileImage(File(player.photoPath!)) : null,
+              child: hasPhoto ? null : const Icon(Icons.person, color: paleGold, size: 45)),
+            const SizedBox(height: 12),
+            _clubDetail(tr('Club', 'کلب'), club.name),
+            _clubDetail(tr('Position', 'پوزیشن'), player.position.name),
+            _clubDetail(tr('Shirt Number', 'شرٹ نمبر'), player.shirtNumber?.toString() ?? '—'),
+            _clubDetail(tr('Registration ID', 'رجسٹریشن نمبر'), player.registrationNumber ?? '—'),
+            _clubDetail(tr('Date of Birth', 'تاریخ پیدائش'), player.dateOfBirth ?? '—'),
+          ]),
+          actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Close', 'بند کریں')))],
+        ),
       ),
     );
   }
