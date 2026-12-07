@@ -101,7 +101,7 @@ class _TfcLocalAdminReviewScreenState extends State<TfcLocalAdminReviewScreen>
     if (!ok || !mounted) return;
     setState(() => _busy = true);
     final updated = _clubs.map((x) => x.id == c.id ? TfcClub(
-      id: x.id, name: x.name, logoPath: x.logoPath, managerPhotoPath: x.managerPhotoPath, address: x.address,
+      id: x.id, name: x.name, logoPath: x.logoPath, managerPhotoPath: x.managerPhotoPath, ownerName: x.ownerName, ownerPhotoPath: x.ownerPhotoPath, address: x.address,
       chairmanName: x.chairmanName, contactPhone: x.contactPhone,
       status: status, foundedOn: x.foundedOn, createdAt: x.createdAt,
       updatedAt: DateTime.now().toUtc().toIso8601String(),
