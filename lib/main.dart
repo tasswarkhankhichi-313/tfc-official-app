@@ -857,6 +857,9 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
   final _dob = TextEditingController();
   final _phone = TextEditingController();
   final _club = TextEditingController();
+  final _shirtNumber = TextEditingController();
+  List<TfcClub> _availableClubs = [];
+  String? _selectedClubId;
   String? _bloodGroup;
   TfcPlayerPosition _position = TfcPlayerPosition.unknown;
   bool _saving = false;
@@ -865,11 +868,28 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
   String tr(String en, String ur) => widget.urdu ? ur : en;
 
   @override
+  void initState() {
+    super.initState();
+    _loadAvailableClubs();
+  }
+
+  Future<void> _loadAvailableClubs() async {
+    final clubs = await TfcLocalStore().clubs();
+    if (!mounted) return;
+    setState(() {
+      _availableClubs = clubs.where((c) =>
+        c.status == TfcApprovalStatus.approved || c.status == TfcApprovalStatus.active
+      ).toList();
+    });
+  }
+
+  @override
   void dispose() {
     _name.dispose();
     _dob.dispose();
     _phone.dispose();
     _club.dispose();
+    _shirtNumber.dispose();
     super.dispose();
   }
 
@@ -945,7 +965,8 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
         dateOfBirth: _dob.text.trim(),
         photoPath: _photoPath,
         bloodGroup: _bloodGroup,
-        clubId: _club.text.trim().isEmpty ? null : _club.text.trim(),
+        clubId: _selectedClubId,
+        shirtNumber: int.tryParse(_shirtNumber.text.trim()),
         position: _position,
         status: TfcApprovalStatus.draft,
         createdAt: now,
@@ -1002,7 +1023,24 @@ class _PlayerRegistrationScreenState extends State<PlayerRegistrationScreen> {
                 const SizedBox(height: 14),
                 _field(_phone, tr('Contact phone (optional)', 'رابطہ نمبر (اختیاری)'), keyboard: TextInputType.phone),
                 const SizedBox(height: 14),
-                _field(_club, tr('Club name / ID (optional)', 'کلب کا نام / شناخت (اختیاری)')),
+                DropdownButtonFormField<String>(
+                  value: _selectedClubId,
+                  decoration: InputDecoration(
+                    labelText: tr('Select affiliated club', 'اپنا رجسٹرڈ کلب منتخب کریں'),
+                    helperText: tr('Only TFC-approved clubs are listed.', 'فہرست میں صرف TFC سے منظور شدہ کلب شامل ہیں۔'),
+                    filled: true,
+                    fillColor: const Color(0xFF10271D),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  dropdownColor: forest,
+                  items: _availableClubs.map((club) => DropdownMenuItem<String>(
+                    value: club.id,
+                    child: Text(club.name, overflow: TextOverflow.ellipsis),
+                  )).toList(),
+                  onChanged: (value) => setState(() => _selectedClubId = value),
+                ),
+                const SizedBox(height: 14),
+                _field(_shirtNumber, tr('Shirt number (optional)', 'شرٹ نمبر (اختیاری)'), keyboard: TextInputType.number),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<String>(
                   value: _bloodGroup,
