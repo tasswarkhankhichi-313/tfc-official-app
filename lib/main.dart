@@ -1254,8 +1254,37 @@ class ClubDirectoryScreen extends StatefulWidget {
 
 class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
   final TfcLocalStore _store = TfcLocalStore();
-  late Future<List<TfcClub>> _clubs = _store.clubs();
+  final TextEditingController _search = TextEditingController();
+  List<TfcClub> _clubs = [];
+  bool _loading = true;
+  String _filter = 'all';
   String tr(String en, String ur) => widget.urdu ? ur : en;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    setState(() => _loading = true);
+    final clubs = await _store.clubs();
+    if (!mounted) return;
+    setState(() {
+      _clubs = clubs;
+      _loading = false;
+    });
+  }
+
+  bool _approved(TfcClub c) =>
+      c.status == TfcApprovalStatus.approved ||
+      c.status == TfcApprovalStatus.active;
 
   String _status(TfcApprovalStatus status) => switch (status) {
     TfcApprovalStatus.draft => tr('Draft', 'ابتدائی مسودہ'),
@@ -1267,75 +1296,185 @@ class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
     TfcApprovalStatus.suspended => tr('Suspended', 'معطل'),
   };
 
-  @override
-  Widget build(BuildContext context) {
-    return CustomScrollView(slivers: [
-      SliverToBoxAdapter(child: Container(
-        padding: const EdgeInsets.fromLTRB(20, 52, 20, 20),
-        decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF123F2C), Color(0xFF071B13)])),
-        child: Row(children: [
-          const Icon(Icons.shield_rounded, color: paleGold, size: 32),
-          const SizedBox(width: 12),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(tr('CLUB DIRECTORY', 'کلب ڈائریکٹری'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 18)),
-            Text(tr('TFC affiliated clubs', 'ٹی ایف سی سے منسلک کلبز'), style: const TextStyle(color: paleGold, fontSize: 11)),
-          ])),
-          IconButton(onPressed: () => setState(() => _clubs = _store.clubs()), icon: const Icon(Icons.refresh_rounded, color: paleGold)),
-        ]),
-      )),
-      SliverToBoxAdapter(child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: const Color(0xFF102B20), borderRadius: BorderRadius.circular(18), border: Border.all(color: gold.withValues(alpha: .25))),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(tr('BENEFITS OF TFC CLUB REGISTRATION', 'TFC کلب رجسٹریشن کی سہولیات'), style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, fontSize: 11)),
-            const SizedBox(height: 12),
-            _benefit(Icons.verified_user_rounded, tr('Official TFC club profile', 'TFC کا آفیشل کلب پروفائل')),
-            _benefit(Icons.groups_rounded, tr('Manage player applications and club roster', 'کھلاڑیوں کی درخواستیں اور کلب روسٹر منظم کریں')),
-            _benefit(Icons.emoji_events_rounded, tr('Apply for TFC tournaments', 'TFC ٹورنامنٹس میں شرکت کی درخواست')),
-            _benefit(Icons.scoreboard_rounded, tr('View fixtures, results and club performance', 'میچ شیڈول، نتائج اور کلب کی کارکردگی دیکھیں')),
-            _benefit(Icons.campaign_rounded, tr('Receive official TFC notices', 'TFC کے سرکاری نوٹس موصول کریں')),
-            const SizedBox(height: 8),
-            Text(tr('Club registration fee: Rs. 1,000. Player accounts and player registration are free.', 'کلب رجسٹریشن فیس: 1,000 روپے۔ کھلاڑیوں کے اکاؤنٹس اور رجسٹریشن مفت ہیں۔'), style: const TextStyle(color: muted, fontSize: 11, height: 1.4)),
-          ]),
-        ),
-      )),
-      SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 18, 20, 8), child: Text(tr('SAVED CLUB APPLICATIONS', 'محفوظ کلب درخواستیں'), style: const TextStyle(color: paleGold, fontWeight: FontWeight.w900, letterSpacing: .7)))),
-      SliverToBoxAdapter(child: FutureBuilder<List<TfcClub>>(
-        future: _clubs,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) return const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()));
-          final clubs = snapshot.data ?? [];
-          if (clubs.isEmpty) return Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(tr('No club applications saved on this device yet.', 'اس موبائل میں ابھی کوئی کلب درخواست محفوظ نہیں۔'), textAlign: TextAlign.center, style: const TextStyle(color: muted))));
-          return Column(children: clubs.reversed.map((club) => Padding(
-            padding: const EdgeInsets.fromLTRB(18, 5, 18, 7),
-            child: Container(
-              padding: const EdgeInsets.all(15),
-              decoration: BoxDecoration(color: const Color(0xFF10271D), borderRadius: BorderRadius.circular(16), border: Border.all(color: gold.withValues(alpha: .18))),
-              child: Row(children: [
-                const CircleAvatar(backgroundColor: green, child: Icon(Icons.shield_rounded, color: paleGold)),
-                const SizedBox(width: 12),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(club.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
-                  Text(club.chairmanName ?? '', style: const TextStyle(color: muted, fontSize: 11)),
-                ])),
-                Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5), decoration: BoxDecoration(color: gold.withValues(alpha: .12), borderRadius: BorderRadius.circular(20)), child: Text(_status(club.status), style: const TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.w700))),
-              ]),
-            ),
-          )).toList());
-        },
-      )),
-      const SliverToBoxAdapter(child: SizedBox(height: 28)),
-    ]);
+  List<TfcClub> get _visible {
+    final q = _search.text.trim().toLowerCase();
+    return _clubs.where((c) {
+      final matches = q.isEmpty ||
+          c.name.toLowerCase().contains(q) ||
+          (c.address ?? '').toLowerCase().contains(q) ||
+          (c.chairmanName ?? '').toLowerCase().contains(q);
+      final approved = _approved(c);
+      return matches &&
+          (_filter == 'all' || (_filter == 'approved' && approved) ||
+              (_filter == 'pending' && !approved));
+    }).toList();
   }
 
-  Widget _benefit(IconData icon, String text) => Padding(
-    padding: const EdgeInsets.only(bottom: 9),
-    child: Row(children: [Icon(icon, color: gold, size: 18), const SizedBox(width: 10), Expanded(child: Text(text, style: const TextStyle(color: Colors.white, fontSize: 12)))]),
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: widget.urdu ? TextDirection.rtl : TextDirection.ltr,
+      child: CustomScrollView(slivers: [
+        SliverToBoxAdapter(child: Container(
+          padding: const EdgeInsets.fromLTRB(20, 52, 20, 20),
+          decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF123F2C), Color(0xFF071B13)])),
+          child: Row(children: [
+            const Icon(Icons.shield_rounded, color: paleGold, size: 32),
+            const SizedBox(width: 12),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(tr('CLUB DIRECTORY', 'کلب ڈائریکٹری'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 18)),
+              Text(tr('TFC affiliated clubs', 'ٹی ایف سی سے منسلک کلبز'), style: const TextStyle(color: paleGold, fontSize: 11)),
+            ])),
+            IconButton(onPressed: _load, icon: const Icon(Icons.refresh_rounded, color: paleGold)),
+          ]),
+        )),
+        SliverToBoxAdapter(child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+          child: TextField(
+            controller: _search,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              hintText: tr('Search club, area or manager', 'کلب، علاقہ یا مینیجر تلاش کریں'),
+              prefixIcon: const Icon(Icons.search_rounded, color: gold),
+              filled: true, fillColor: const Color(0xFF10271D),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+            ),
+          ),
+        )),
+        SliverToBoxAdapter(child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Wrap(spacing: 7, children: [
+            _filterChip('all', tr('All clubs', 'تمام کلبز')),
+            _filterChip('approved', tr('Approved', 'منظور شدہ')),
+            _filterChip('pending', tr('Pending', 'زیرِ التوا')),
+          ]),
+        )),
+        if (_loading)
+          const SliverFillRemaining(child: Center(child: CircularProgressIndicator()))
+        else if (_visible.isEmpty)
+          SliverFillRemaining(hasScrollBody: false, child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(28),
+              child: Text(
+                tr('No matching club records are saved on this device yet.', 'اس موبائل میں تلاش کے مطابق کوئی کلب ریکارڈ موجود نہیں۔'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: muted),
+              ),
+            ),
+          ))
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(14, 4, 14, 24),
+            sliver: SliverList(delegate: SliverChildBuilderDelegate(
+              (context, index) {
+                final club = _visible[index];
+                final hasLogo = club.logoPath != null && File(club.logoPath!).existsSync();
+                return Card(
+                  color: const Color(0xFF10271D),
+                  margin: const EdgeInsets.only(bottom: 10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(color: gold.withValues(alpha: .18)),
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    leading: CircleAvatar(
+                      radius: 27,
+                      backgroundColor: green,
+                      backgroundImage: hasLogo ? FileImage(File(club.logoPath!)) : null,
+                      child: hasLogo ? null : const Icon(Icons.shield_rounded, color: paleGold, size: 27),
+                    ),
+                    title: Text(club.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 5),
+                      child: Text(
+                        [if ((club.address ?? '').isNotEmpty) club.address!, if ((club.chairmanName ?? '').isNotEmpty) club.chairmanName!].join(' • ').isEmpty
+                            ? tr('Details not provided', 'تفصیلات درج نہیں')
+                            : [if ((club.address ?? '').isNotEmpty) club.address!, if ((club.chairmanName ?? '').isNotEmpty) club.chairmanName!].join(' • '),
+                        style: const TextStyle(color: muted, fontSize: 11),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    trailing: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: (_approved(club) ? emerald : gold).withValues(alpha: .18),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(_status(club.status), style: const TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.w700)),
+                    ),
+                    onTap: () => _showClubDetails(club),
+                  ),
+                );
+              },
+              childCount: _visible.length,
+            )),
+          ),
+        const SliverToBoxAdapter(child: Padding(
+          padding: EdgeInsets.fromLTRB(18, 0, 18, 18),
+          child: Text(
+            'Local records only. Club applications and approval decisions are not yet synced between devices.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: muted, fontSize: 10),
+          ),
+        )),
+      ]),
+    );
+  }
+
+  Widget _filterChip(String value, String label) => ChoiceChip(
+    label: Text(label),
+    selected: _filter == value,
+    onSelected: (_) => setState(() => _filter = value),
+    selectedColor: gold,
+    backgroundColor: const Color(0xFF10271D),
+    labelStyle: TextStyle(
+      color: _filter == value ? ink : Colors.white,
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+    ),
+  );
+
+  void _showClubDetails(TfcClub club) {
+    final hasLogo = club.logoPath != null && File(club.logoPath!).existsSync();
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF10271D),
+      isScrollControlled: true,
+      builder: (ctx) => Directionality(
+        textDirection: widget.urdu ? TextDirection.rtl : TextDirection.ltr,
+        child: SafeArea(child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 28),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            CircleAvatar(
+              radius: 42,
+              backgroundColor: green,
+              backgroundImage: hasLogo ? FileImage(File(club.logoPath!)) : null,
+              child: hasLogo ? null : const Icon(Icons.shield_rounded, color: paleGold, size: 42),
+            ),
+            const SizedBox(height: 12),
+            Text(club.name, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 14),
+            _clubDetail(tr('Approval status', 'منظوری کی حیثیت'), _status(club.status)),
+            _clubDetail(tr('Chairman / Manager', 'چیئرمین / مینیجر'), club.chairmanName ?? '—'),
+            _clubDetail(tr('Contact number', 'رابطہ نمبر'), club.contactPhone ?? '—'),
+            _clubDetail(tr('Address', 'پتہ'), club.address ?? '—'),
+            _clubDetail(tr('Founded', 'قیام'), club.foundedOn ?? '—'),
+          ]),
+        )),
+      ),
+    );
+  }
+
+  Widget _clubDetail(String label, String value) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(children: [
+      SizedBox(width: 125, child: Text(label, style: const TextStyle(color: muted, fontSize: 12))),
+      Expanded(child: Text(value, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700))),
+    ]),
   );
 }
-
 
 
 /// Official TFC 2026 regulations. Text is displayed exactly as supplied.
