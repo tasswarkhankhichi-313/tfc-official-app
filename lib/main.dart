@@ -493,7 +493,7 @@ class _TfcShellState extends State<TfcShell> {
     ),
     child: Stack(children: [
       Positioned.fill(child: Image.asset('assets/images/tfc_hero_photo.jpg', fit: BoxFit.cover)),
-      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.centerLeft, end: Alignment.centerRight, colors: [Colors.black.withValues(alpha: .58), Colors.black.withValues(alpha: .28), Colors.black.withValues(alpha: .04)], stops: const [0.0, .48, 1.0])))),
+      Positioned.fill(child: ColoredBox(color: Colors.black.withValues(alpha: .55))),
       Positioned(right: 13, top: 18, child: Image.asset('assets/icons/TFC_Official_Logo.png', width: 92, height: 92, fit: BoxFit.contain)),
       Padding(padding: const EdgeInsets.fromLTRB(18, 15, 112, 13), child: Column(
         crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center,
