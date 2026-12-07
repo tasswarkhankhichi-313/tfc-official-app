@@ -1032,7 +1032,9 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
   final _phone = TextEditingController();
   final _address = TextEditingController();
   final _founded = TextEditingController();
+  final ImagePicker _logoPicker = ImagePicker();
   bool _saving = false;
+  String? _logoPath;
   String tr(String en, String ur) => widget.urdu ? ur : en;
 
   @override
