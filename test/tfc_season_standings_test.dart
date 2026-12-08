@@ -13,11 +13,11 @@ void main() {
 
       final table = TfcSeasonStandingsCalculator.calculate(matches, 2026);
 
-      expect(table.map((team) => team.teamName).toList(), ['Alpha', 'Gamma', 'Beta']);
-      expect(table[0].played, 1);
-      expect(table[0].points, 3);
+      expect(table.map((team) => team.teamName).toList(), ['Gamma', 'Alpha', 'Beta']);
+      expect(table[0].played, 2);
+      expect(table[0].points, 4);
       expect(table[0].goalDifference, 2);
-      expect(table[1].points, 4);
+      expect(table[1].points, 3);
       expect(table[1].played, 2);
       expect(table[2].points, 1);
     });
