@@ -1230,7 +1230,6 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
         id: 'club-draft-${DateTime.now().microsecondsSinceEpoch}',
         name: _clubName.text.trim(),
         logoPath: _logoPath,
-        managerPhotoPath: _managerPhotoPath,
         ownerName: _manager.text.trim(),
         ownerPhotoPath: _managerPhotoPath,
         chairmanName: _chairman.text.trim(),
