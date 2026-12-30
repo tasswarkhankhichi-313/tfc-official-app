@@ -60,6 +60,6 @@ class _State extends State<TfcClubDashboardScreen> {
       panel(tr('Fixtures and results','میچز اور نتائج'),matches.isEmpty?Text(tr('No club matches yet','ابھی کوئی میچ موجود نہیں')):Column(children:[for(final m in matches)ListTile(contentPadding:EdgeInsets.zero,title:Text('${m.homeClubId}  ${m.homeScore} – ${m.awayScore}  ${m.awayClubId}'),subtitle:Text(m.kickoff??m.status.name))])),
       panel(tr('Tournaments','ٹورنامنٹس'),tournaments.isEmpty?Text(tr('No linked tournaments yet','ابھی کوئی ٹورنامنٹ منسلک نہیں')):Column(children:[for(final t in tournaments)ListTile(contentPadding:EdgeInsets.zero,title:Text(t.name),subtitle:Text(t.season??t.status.name))])),
       panel(tr('Registration fee','رجسٹریشن فیس'),detail(tr('Payment status','ادائیگی کی حیثیت'),tr('Not verified','تصدیق نہیں ہوئی'))),
-    ])));
+    ]))));
   }
 }
