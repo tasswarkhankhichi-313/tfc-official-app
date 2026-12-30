@@ -18,6 +18,7 @@ import 'screens/tfc_news_screen.dart';
 import 'screens/tfc_contact_screen.dart';
 import 'screens/tfc_media_gallery_screen.dart';
 import 'screens/tfc_player_directory_screen.dart';
+import 'screens/tfc_club_dashboard_screen.dart';
 
 const Color ink = Color(0xFF06130F);
 const Color forest = Color(0xFF08291D);
@@ -1129,6 +1130,8 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
   final _formKey = GlobalKey<FormState>();
   final _clubName = TextEditingController();
   final _manager = TextEditingController();
+  final _chairman = TextEditingController();
+  final _clubManager = TextEditingController();
   final _phone = TextEditingController();
   final _address = TextEditingController();
   final _founded = TextEditingController();
@@ -1142,6 +1145,8 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
   void dispose() {
     _clubName.dispose();
     _manager.dispose();
+    _chairman.dispose();
+    _clubManager.dispose();
     _phone.dispose();
     _address.dispose();
     _founded.dispose();
@@ -1228,7 +1233,8 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
         managerPhotoPath: _managerPhotoPath,
         ownerName: _manager.text.trim(),
         ownerPhotoPath: _managerPhotoPath,
-        chairmanName: _manager.text.trim(),
+        chairmanName: _chairman.text.trim(),
+        managerName: _clubManager.text.trim(),
         contactPhone: _phone.text.trim(),
         address: _address.text.trim(),
         foundedOn: _founded.text.trim(),
@@ -1298,6 +1304,10 @@ class _ClubRegistrationScreenState extends State<ClubRegistrationScreen> {
                 _clubField(_clubName, tr('Club name *', 'کلب کا نام *'), required: true),
                 const SizedBox(height: 13),
                 _clubField(_manager, tr('Club Owner Full Name *', 'کلب اونر کا پورا نام *'), required: true),
+                const SizedBox(height: 13),
+                _clubField(_chairman, tr('Chairman name', 'چیئرمین کا نام')),
+                const SizedBox(height: 13),
+                _clubField(_clubManager, tr('Club manager name', 'کلب منیجر کا نام')),
                 const SizedBox(height: 13),
                 _clubField(_phone, tr('Contact phone *', 'رابطہ نمبر *'), required: true, keyboard: TextInputType.phone),
                 const SizedBox(height: 13),
@@ -1549,7 +1559,7 @@ class _ClubDirectoryScreenState extends State<ClubDirectoryScreen> {
                       ),
                       child: Text(_status(club.status), style: const TextStyle(color: paleGold, fontSize: 9, fontWeight: FontWeight.w700)),
                     ),
-                    onTap: () => _showClubDetails(club),
+                    onTap: () async { await Navigator.of(context).push(MaterialPageRoute(builder: (_) => TfcClubDashboardScreen(club: club, urdu: widget.urdu))); if (mounted) await _load(); },
                   ),
                 );
               },
